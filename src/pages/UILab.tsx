@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useAuth } from "@/context/AuthContext";
+import { useApp } from "@/context/AppContext";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -22,7 +24,8 @@ import {
   Sparkles as SparklesIcon2,
   GitBranch,
   MessageSquare,
-  QrCode
+  QrCode,
+  Check
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -42,7 +45,6 @@ import { MiniCalendar, MiniCalendarNavigation, MiniCalendarDays, MiniCalendarDay
 import { AIConversation, AIMessageData, AISourceData } from "@/components/kibo-ui/ai/AIConversation";
 import { AIInput } from "@/components/kibo-ui/ai/AIInput";
 import { AIBranch } from "@/components/kibo-ui/ai/AIBranch";
-import { AIContextPanel } from "@/components/AIContextPanel";
 
 // QRCode component
 import { QRCode } from "@/components/kibo-ui/qr-code";
@@ -121,6 +123,24 @@ function quickSort(arr) {
 `;
 
 export default function UILab() {
+  const { user, logout } = useAuth();
+  const {
+    currentView,
+    activeClass,
+    activeSubject,
+    activeGroup,
+    subjectTab,
+    setCurrentView,
+    setActiveClass,
+    setActiveSubject,
+    setActiveGroup,
+    setSubjectTab,
+    loadAllData,
+    focusMode,
+    toggleFocusMode,
+    quickCaptureItems,
+  } = useApp();
+
   const [activeTab, setActiveTab] = useState("media");
   const [dropzoneFiles, setDropzoneFiles] = useState<File[]>([]);
   const [cropFile, setCropFile] = useState<File | null>(null);
@@ -131,6 +151,8 @@ export default function UILab() {
   const [activeBranchId] = useState("main");
   const [chatInput, setChatInput] = useState("");
   const [chatMessages, setChatMessages] = useState(mockChatMessages);
+
+  const { user, logout } = useAuth();
 
   const handleSendAIMessage = (content: string) => {
     const userMessage: AIMessageData = {
@@ -174,6 +196,53 @@ export default function UILab() {
     { id: "planning", label: "Plánování & Testy", icon: Calendar },
     { id: "ai", label: "AI Asistent", icon: Bot },
   ];
+
+  const currentUserInitials = user?.display_name ? user.display_name.split(" ").map(n => n[0]).join("").toUpperCase().slice(0, 2) : "?";
+
+  const handleSendAIMessage = (content: string) => {
+    const userMessage: AIMessageData = {
+      id: Date.now().toString(),
+      role: "user",
+      content,
+      timestamp: new Date(),
+    };
+    setAiMessages(prev => [...prev, userMessage]);
+
+    setTimeout(() => {
+      const aiResponse: AIMessageData = {
+        id: (Date.now() + 1).toString(),
+        role: "assistant",
+        content: `AI odpověď na: "${content}". Toto je simulovaná odpověď AI asistence.`,
+        timestamp: new Date(),
+        reasoning: "Analyzuji dotaz uživatele a připravuji odpověď.",
+        sources: [
+          { id: "1", title: "Zápis uživatele", type: "note", excerpt: "Relevantní úryvek z poznámek..." },
+        ],
+        suggestions: ["Pokračovat v tématu", "Generovat příklady", "Vytvořit test"],
+      };
+      setAiMessages(prev => [...prev, aiResponse]);
+    }, 1000);
+  };
+
+  const handleSendChat = () => {
+    if (chatInput.trim()) {
+      setChatMessages(prev => [...prev, { id: Date.now().toString(), author: "Ty", content: chatInput, time: new Date().toLocaleTimeString(), isOwn: true }]);
+      setChatInput("");
+    }
+  };
+
+  const handleDrop = (acceptedFiles: File[]) => {
+    setDropzoneFiles(prev => [...prev, ...acceptedFiles]);
+    if (acceptedFiles[0]) setCropFile(acceptedFiles[0]);
+  };
+
+  const tabs = [
+    { id: "media", label: "Zápisy & Média", icon: Image },
+    { id: "planning", label: "Plánování & Testy", icon: Calendar },
+    { id: "ai", label: "AI Asistent", icon: Bot },
+  ];
+
+  const currentUserInitials = user?.display_name ? user.display_name.split(" ").map(n => n[0]).join("").toUpperCase().slice(0, 2) : "?";
 
   return (
     <div className="min-h-screen bg-studyhub-bg flex flex-col">

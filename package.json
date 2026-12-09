@@ -12,6 +12,7 @@
     "db:remote": "wrangler d1 execute studyhub --remote --file=./schema.sql"
   },
   "dependencies": {
+    "@formisch/react": "^0.1.0",
     "@radix-ui/react-avatar": "^1.3.2",
     "@radix-ui/react-checkbox": "^1.4.2",
     "@radix-ui/react-dialog": "^1.3.2",
@@ -24,6 +25,7 @@
     "@radix-ui/react-slot": "^1.5.1",
     "@radix-ui/react-tabs": "^1.2.2",
     "@radix-ui/react-toast": "^1.3.2",
+    "@radix-ui/react-tooltip": "^1.0.7",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
@@ -40,8 +42,10 @@
     "sonner": "^2.0.8",
     "tailwind-merge": "^3.7.3",
     "tailwindcss-animate": "^1.0.7",
+    "valibot": "^0.30.0",
     "vaul": "^1.1.2",
-    "zod": "^3.22.4"
+    "zod": "^3.22.4",
+    "@formisch/react": "^0.1.0"
   },
   "devDependencies": {
     "@types/react": "^18.2.55",
