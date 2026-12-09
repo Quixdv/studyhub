@@ -34,7 +34,6 @@ import {
   X,
   ChevronDown,
   ChevronLeft,
-  ChevronRight,
   Plus,
   Search,
   Filter,
