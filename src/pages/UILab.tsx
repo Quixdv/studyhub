@@ -14,20 +14,18 @@ import { cn } from "@/lib/utils";
 // Kibo UI Components - Notes & Media
 import { Dropzone, DropzoneContent, DropzoneEmptyState } from "@/components/kibo-ui/dropzone";
 import { ImageCrop, ImageCropContent, ImageCropApply, ImageCropReset } from "@/components/kibo-ui/image-crop";
-import { ImageZoom } from "/@/components/kibo-ui/image-zoom";
-import { EditorProvider, EditorFloatingMenu, EditorBubbleMenu, EditorNodeText, EditorNodeHeading1, EditorNodeHeading2, EditorNodeCode, EditorNodeTable } from "/@/components/kibo-ui/editor";
+import { ImageZoom } from "@/components/kibo-ui/image-zoom";
+import { EditorProvider, EditorFloatingMenu, EditorBubbleMenu, EditorNodeText, EditorNodeHeading1, EditorNodeHeading2, EditorNodeCode, EditorNodeTable } from "@/components/kibo-ui/editor";
 import { VideoPlayer, VideoPlayerContent, VideoPlayerControlBar, VideoPlayerPlayButton, VideoPlayerTimeRange, VideoPlayerTimeDisplay, VideoPlayerVolumeRange, VideoPlayerMuteButton, VideoPlayerSeekBackwardButton, VideoPlayerSeekForwardButton } from "@/components/kibo-ui/video-player";
 import { CodeBlock, CodeBlockHeader, CodeBlockFiles, CodeBlockFilename, CodeBlockSelect, CodeBlockSelectTrigger, CodeBlockSelectValue, CodeBlockSelectContent, CodeBlockSelectItem, CodeBlockCopyButton, CodeBlockBody, CodeBlockItem, CodeBlockContent } from "@/components/kibo-ui/code-block";
 import { Snippet, SnippetHeader, SnippetTabsList, SnippetTabsTrigger, SnippetTabsContent, SnippetCopyButton } from "@/components/kibo-ui/snippet";
-import { QRCode } from "@/components/kibo-ui/qr-code";
-
 // Calendar components
 import { CalendarProvider, CalendarHeader, CalendarBody, CalendarDatePicker, CalendarMonthPicker, CalendarYearPicker, CalendarDatePagination, CalendarItem, CalendarDate } from "@/components/kibo-ui/calendar";
 import { MiniCalendar, MiniCalendarNavigation, MiniCalendarDays, MiniCalendarDay } from "@/components/kibo-ui/mini-calendar";
 
 // AI Components
-import { AIConversation, AIMessageData, AISourceData } from "/@/components/kibo-ui/ai/AIConversation";
-import { AIInput } from "/@/components/kibo-ui/ai/AIInput";
+import { AIConversation, AIMessageData, AISourceData } from "@/components/kibo-ui/ai/AIConversation";
+import { AIInput } from "@/components/kibo-ui/ai/AIInput";
 import { AIContextPanel } from "@/components/AIContextPanel";
 
 // QRCode component
