@@ -557,7 +557,7 @@ export default function UILab() {
                           <Badge variant="outline" className="text-xs">{exam.date}</Badge>
                         </div>
                       </div>
-                    ))
+                    ))}
                   </div>
                 </CardContent>
               </Card>
@@ -637,7 +637,7 @@ export default function UILab() {
                   <Separator className="my-4" />
 
                   <div className="space-y-3">
-                    <h4 className="text-sm font-medium text-muted-foreground">Rychké prompty</h4>
+                    <h4 className="text-sm font-medium text-muted-foreground">Rychlé prompty</h4>
                     <div className="flex flex-wrap gap-2">
                       {[
                         "Vysvětli mi toto téma",
@@ -650,7 +650,7 @@ export default function UILab() {
                         <Button key={prompt} variant="ghost" size="sm" className="text-left">
                           {prompt}
                         </Button>
-                      ))
+                      ))}
                     </div>
                   </div>
 
