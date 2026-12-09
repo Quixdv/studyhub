@@ -410,9 +410,10 @@ export default function UILab() {
                         <SnippetCopyButton value={mockSnippetCode} />
                       </SnippetHeader>
                       <SnippetTabsContent value="ts">
-                        <SnippetTabsContent value="js">
-                          <pre>{mockSnippetCode}</pre>
-                        </SnippetTabsContent>
+                        <pre>{mockSnippetCode}</pre>
+                      </SnippetTabsContent>
+                      <SnippetTabsContent value="js">
+                        <pre>{mockSnippetCode}</pre>
                       </SnippetTabsContent>
                     </Snippet>
                   </CardContent>
@@ -471,7 +472,7 @@ export default function UILab() {
                 </Card>
               </div>
             </section>
-          )
+          )}
         )}
 
         {activeTab === "planning" && (
@@ -639,7 +640,7 @@ export default function UILab() {
                   <div className="space-y-3">
                     <h4 className="text-sm font-medium text-muted-foreground">Rychlé prompty</h4>
                     <div className="flex flex-wrap gap-2">
-                      [
+                      {[
                         "Vysvětli mi toto téma",
                         "Generuj 5 otázek k testu",
                         "Vytvoř tahák z poznámek",
