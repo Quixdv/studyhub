@@ -30,7 +30,7 @@ import { cn } from "@/lib/utils";
 import { Dropzone, DropzoneContent, DropzoneEmptyState } from "@/components/kibo-ui/dropzone";
 import { ImageCrop, ImageCropContent, ImageCropApply, ImageCropReset } from "@/components/kibo-ui/image-crop";
 import { ImageZoom } from "@/components/kibo-ui/image-zoom";
-import { EditorProvider, EditorFloatingMenu, EditorBubbleMenu, EditorNodeText, EditorNodeHeading1, EditorNodeHeading2, EditorNodeCode, EditorNodeTable } from "@/components/kibo-ui/editor";
+import { EditorProvider, EditorFloatingMenu, EditorBubbleMenu, EditorNodeText, EditorNodeHeading1, EditorNodeHeading2, EditorNodeHeading3, EditorNodeCode, EditorNodeTable, EditorNodeBulletList, EditorNodeOrderedList, EditorNodeTaskList, EditorNodeQuote, EditorFormatBold, EditorFormatItalic, EditorFormatStrike, EditorFormatCode, EditorFormatUnderline, EditorFormatSubscript, EditorFormatSuperscript, EditorLinkSelector, EditorClearFormatting } from "@/components/kibo-ui/editor";
 import { VideoPlayer, VideoPlayerContent, VideoPlayerControlBar, VideoPlayerPlayButton, VideoPlayerTimeRange, VideoPlayerTimeDisplay, VideoPlayerVolumeRange, VideoPlayerMuteButton, VideoPlayerSeekBackwardButton, VideoPlayerSeekForwardButton } from "@/components/kibo-ui/video-player";
 import { CodeBlock, CodeBlockHeader, CodeBlockFiles, CodeBlockFilename, CodeBlockSelect, CodeBlockSelectTrigger, CodeBlockSelectValue, CodeBlockSelectContent, CodeBlockSelectItem, CodeBlockCopyButton, CodeBlockBody, CodeBlockItem, CodeBlockContent } from "@/components/kibo-ui/code-block";
 import { Snippet, SnippetHeader, SnippetTabsList, SnippetTabsTrigger, SnippetTabsContent, SnippetCopyButton } from "@/components/kibo-ui/snippet";
