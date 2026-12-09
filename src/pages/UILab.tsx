@@ -382,7 +382,7 @@ export default function UILab() {
                               <CodeBlockSelectItem key={item.language} value={item.language}>
                                 {item.filename}
                               </CodeBlockSelectItem>
-                            )}
+                            )
                           </CodeBlockSelectContent>
                         </CodeBlockSelect>
                         <div className="flex-1" />
@@ -557,7 +557,7 @@ export default function UILab() {
                           <Badge variant="outline" className="text-xs">{exam.date}</Badge>
                         </div>
                       </div>
-                    ))}
+                    ))
                   </div>
                 </CardContent>
               </Card>
