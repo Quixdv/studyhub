@@ -50,6 +50,7 @@ import {
   Code as CodeIcon,
   Brain,
   Zap,
+  MessageSquare,
   FileText as FileTextIcon,
   Calendar as CalendarIcon2,
   Image as ImageIcon,
@@ -61,25 +62,25 @@ import { cn } from "@/lib/utils";
 
 // Kibo UI Components - Notes & Media
 import { Dropzone, DropzoneContent, DropzoneEmptyState } from "@/components/kibo-ui/dropzone";
-import { ImageCrop, ImageCropContent, ImageCropApply, ImageCropReset } from "@/components/kibo-ui/image-crop";
-import { ImageZoom } from "@/components/kibo-ui/image-zoom";
-import { EditorProvider, EditorFloatingMenu, EditorBubbleMenu, EditorNodeText, EditorNodeHeading1, EditorNodeHeading2, EditorNodeBulletList, EditorNodeCode, EditorFormatBold, EditorFormatItalic, EditorFormatCode, EditorLinkSelector, EditorFormatStrike, EditorFormatUnderline, EditorNodeHeading3, EditorNodeOrderedList, EditorNodeTaskList, EditorNodeCode, EditorNodeTable } from "@/components/kibo-ui/editor";
-import { ImageZoom } from "@/components/kibo-ui/image-zoom";
-import { VideoPlayer, VideoPlayerContent, VideoPlayerControlBar, VideoPlayerPlayButton, VideoPlayerTimeRange, VideoPlayerTimeDisplay, VideoPlayerVolumeRange, VideoPlayerMuteButton, VideoPlayerSeekBackwardButton, VideoPlayerSeekForwardButton } from "@/components/kibo-ui/video-player";
-import { CodeBlock, CodeBlockHeader, CodeBlockFiles, CodeBlockFilename, CodeBlockSelect, CodeBlockSelectTrigger, CodeBlockSelectValue, CodeBlockSelectContent, CodeBlockSelectItem, CodeBlockCopyButton, CodeBlockBody, CodeBlockItem, CodeBlockContent } from "@/components/kibo-ui/code-block";
-import { Snippet, SnippetHeader, SnippetTabsList, SnippetTabsTrigger, SnippetTabsContent, SnippetCopyButton } from "@/components/kibo-ui/snippet";
-import { QRCode } from "@/components/kibo-ui/qr-code";
+import { ImageCrop, ImageCropContent, ImageCropApply, ImageCropReset } from "/@/components/kibo-ui/image-crop";
+import { ImageZoom } from "/@/components/kibo-ui/image-zoom";
+import { EditorProvider, EditorFloatingMenu, EditorBubbleMenu, EditorNodeText, EditorNodeHeading1, EditorNodeHeading2, EditorNodeBulletList, EditorFormatBold, EditorFormatItalic, EditorFormatCode, EditorLinkSelector, EditorFormatStrike, EditorFormatUnderline, EditorNodeHeading3, EditorNodeOrderedList, EditorNodeTaskList, EditorNodeCode, EditorNodeTable } from "/@/components/kibo-ui/editor";
+import { ImageZoom } from "/@/components/kibo-ui/image-zoom";
+import { VideoPlayer, VideoPlayerContent, VideoPlayerControlBar, VideoPlayerPlayButton, VideoPlayerTimeRange, VideoPlayerTimeDisplay, VideoPlayerVolumeRange, VideoPlayerMuteButton, VideoPlayerSeekBackwardButton, VideoPlayerSeekForwardButton } from "/@/components/kibo-ui/video-player";
+import { CodeBlock, CodeBlockHeader, CodeBlockFiles, CodeBlockFilename, CodeBlockSelect, CodeBlockSelectTrigger, CodeBlockSelectValue, CodeBlockSelectContent, CodeBlockSelectItem, CodeBlockCopyButton, CodeBlockBody, CodeBlockItem, CodeBlockContent } from "/@/components/kibo-ui/code-block";
+import { Snippet, SnippetHeader, SnippetTabsList, SnippetTabsTrigger, SnippetTabsContent, SnippetCopyButton } from "/@/components/kibo-ui/snippet";
+import { QRCode } from "/@/components/kibo-ui/qr-code";
 
 // Calendar components
-import { CalendarProvider, CalendarHeader, CalendarBody, CalendarDatePicker, CalendarMonthPicker, CalendarYearPicker, CalendarDatePagination, CalendarBody, CalendarItem, CalendarDate, CalendarDatePicker, CalendarMonthPicker, CalendarYearPicker, CalendarDatePagination, CalendarHeader, CalendarBody, CalendarItem } from "@/components/kibo-ui/calendar";
-import { MiniCalendar, MiniCalendarNavigation, MiniCalendarDays, MiniCalendarDay } from "@/components/kibo-ui/mini-calendar";
+import { CalendarProvider, CalendarHeader, CalendarBody, CalendarDatePicker, CalendarMonthPicker, CalendarYearPicker, CalendarDatePagination, CalendarBody, CalendarItem, CalendarDate, CalendarDatePicker, CalendarMonthPicker, CalendarYearPicker, CalendarDatePagination, CalendarHeader, CalendarBody, CalendarItem } from "/@/components/kibo-ui/calendar";
+import { MiniCalendar, MiniCalendarNavigation, MiniCalendarDays, MiniCalendarDay } from "/@/components/kibo-ui/mini-calendar";
 
 // AI Components
-import { AIConversation, AIMessageData, AISourceData } from "@/components/kibo-ui/ai/AIConversation";
-import { AIInput } from "@/components/kibo-ui/ai/AIInput";
+import { AIConversation, AIMessageData, AISourceData } from "/@/components/kibo-ui/ai/AIConversation";
+import { AIInput } from "/@/components/kibo-ui/ai/AIInput";
 
 // QRCode component
-import { QRCode } from "@/components/kibo-ui/qr-code";
+import { QRCode } from "/@/components/kibo-ui/qr-code";
 
 import { cn } from "@/lib/utils";
 
@@ -99,7 +100,7 @@ const mockQA = [
 ];
 
 const mockChatMessages = [
-  { id: "1", author: "Jan Novák", content: "Kdo ví, kdy je test z fyziky?", time: "10:30", isOwn: false },
+  { id: "1", author: "Jan Novák", content: "Kdoví, kdy je test z fyziky?", time: "10:30", isOwn: false },
   { id: "2", author: "Ty", content: "Je v pátek 15. února.", time: "10:31", isOwn: true },
 ];
 
@@ -107,21 +108,20 @@ const mockAIConversation: AIMessageData[] = [
   {
     id: "1",
     role: "user",
-    content: "Vysvětli mi derivaci funkce x^2.",
+    content: "Vysvětli mi derivaci funkce x².",
     timestamp: new Date(),
   },
   {
     id: "2",
     role: "assistant",
-    content: "Derivace funkce f(x) = x² je f'(x) = 2x. To plyne z pravidla derivace mocniny: d/dx(x^n) = n·x^(n-1). Pro n=2 dostaneme 2·x^(2-1) = 2x.",
+    content: "Derivace funkce f(x) = x² je f'(x) = 2x. To plyne z pravidla derivace mocniny: d/dx(xⁿ) = n·x⁽ⁿ⁻¹⁾. Pro n=2 dostaneme 2·x⁽¹⁾ = 2x.",
     timestamp: new Date(),
-    reasoning: "Používáme pravidlo derivace mocniny: d/dx(x^n) = n·x^(n-1). Pro n=2 dosazujeme do vzorce: d/dx(x^2) = 2·x^(2-1) = 2x^1 = 2x.",
+    reasoning: "Používáme pravidlo derivace mocniny: d/dx(xⁿ) = n·x⁽ⁿ⁻¹⁾. Pro n=2 dosazujeme do vzorce: d/dx(x²) = 2·x⁽¹⁾ = 2x.",
     sources: [
       { id: "1", title: "Matematika - Derivace", type: "note", excerpt: "Derivace funkce f(x) = x² je f'(x) = 2x.", subject: "MAT" },
     ],
     suggestions: ["Generovat příklady na derivace", "Vysvětlit derivaci složených funkcí", "Vytvořit test z derivací"],
-  },
-];
+  };
 
 const mockAIBranches = [
   { id: "main", label: "Hlavní větev", isActive: true },
@@ -133,11 +133,12 @@ const mockVideoUrl = "https://www.w3schools.com/html/mov_bbb.mp4";
 const mockImageUrl = "https://picsum.photos/seed/studyhub/800/600";
 const mockCode = `// Příklad derivace v JavaScript
 function derivace(x) {
-  return 2 * x; // derivace x^2
+  return 2 * x; // derivace x²
 }
 
 console.log(derivace(5)); // 10
-console.log(derivace(3)); // 6`;
+console.log(derivace(3)); // 6
+`;
 
 const mockSnippetCode = `// Quick sort implementation
 function quickSort(arr) {
@@ -145,15 +146,15 @@ function quickSort(arr) {
   
   const pivot = arr[arr.length - 1];
   const left = [];
-  const right = [];
+  const right = []; 
   
   for (let i = 0; i < arr.length - 1; i++) {
     if (arr[i] < pivot) left.push(arr[i]);
     else right.push(arr[i]);
-  }
+  } 
   
   return [...quickSort(left), pivot, ...quickSort(right)];
-}`;
+`;
 
 export default function UILab() {
   const [activeTab, setActiveTab] = useState("media");
@@ -249,484 +250,11 @@ export default function UILab() {
                   className={cn(
                     "gap-2 px-3 py-2 text-sm font-medium",
                     "data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-sm"
-                  )}
-                >
-                  <tab.icon className="h-4 w-4" />
-                  <span>{tab.label}</span>
-                </TabsTrigger>
-              ))}
-            </TabsList>
-          </Tabs>
-        </div>
-
-        {/* Tab Content */}
-        {activeTab === "media" && (
-          <div className="space-y-6 animate-slide-up">
-            {/* Section: Zápisy & Média */}
-            <section>
-              <div className="flex items-center justify-between mb-4">
-                <div>
-                  <h2 className="text-2xl font-bold">Zápisy & Média</h2>
-                  <p className="text-gray-400">Nástroje pro tvorbu a správu studijních materiálů</p>
-                </div>
-              </div>
-
-              <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                {/* Dropzone + ImageCrop */}
-                <Card className="h-full">
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                      <ImageIcon className="h-5 w-5" />
-                      Nahrání & Ořez fotky
-                    </CardTitle>
-                    <CardDescription>Dropzone pro nahrání + ImageCrop pro ořez</CardDescription>
-                  </CardHeader>
-                  <CardContent className="space-y-4">
-                    <Dropzone onDrop={handleDrop} accept={{ "image/*": [] }} maxFiles={1} maxSize={5 * 1024 * 1024}>
-                      <DropzoneEmptyState />
-                      <DropzoneContent />
-                    </Dropzone>
-
-                    {cropFile && (
-                      <div className="space-y-2">
-                        <ImageCrop file={cropFile} maxImageSize={5 * 1024 * 1024} onCrop={console.log}>
-                          <ImageCropContent className="max-h-64" />
-                        </ImageCrop>
-                        <div className="flex gap-2">
-                          <ImageCropApply asChild>
-                            <Button variant="primary" size="sm">Použít ořez</Button>
-                          </ImageCropApply>
-                          <ImageCropReset>
-                            <Button variant="outline" size="sm">Reset</Button>
-                          </ImageCropReset>
-                        </div>
-                      </div>
-                    )}
-                  </CardContent>
-                </Card>
-
-                {/* ImageZoom */}
-                <Card className="h-full">
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                      <ZoomIn className="h-5 w-5" />
-                      ImageZoom
-                    </CardTitle>
-                    <CardDescription>Klikatelné přiblížení obrázku</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <ImageZoom className="max-w-full">
-                      <img src={mockImageUrl} alt="Demo obrázek" className="rounded-lg max-h-64" />
-                    </ImageZoom>
-                  </CardContent>
-                </Card>
-
-                {/* Editor */}
-                <Card className="h-full md:col-span-2">
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                      <FileTextIcon className="h-5 w-5" />
-                      Editor pro zápisy
-                    </CardTitle>
-                    <CardDescription>Rich text editor s formátováním, tabulkami, kódem</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <EditorProvider
-                      initialContent={editorContent}
-                      onContentChange={setEditorContent}
-                      placeholder="Začni psát svůj zápis..."
-                    >
-                      <div className="border border-white/10 rounded-lg overflow-hidden">
-                        <EditorFloatingMenu />
-                        <EditorProvider
-                          initialContent={editorContent}
-                          onContentChange={setEditorContent}
-                          placeholder="Začni psát svůj zápis..."
-                        >
-                          <div className="border border-white/10 rounded-lg overflow-hidden">
-                            <EditorFloatingMenu />
-                            <div className="min-h-[300px] p-4 prose prose-sm dark:prose-invert max-w-none">
-                              <EditorProvider
-                                initialContent={editorContent}
-                                onContentChange={setEditorContent}
-                              />
-                            </div>
-                            <EditorBubbleMenu>
-                              <EditorNodeText />
-                              <EditorNodeHeading1 />
-                              <EditorNodeHeading2 />
-                              <EditorNodeHeading3 />
-                              <EditorNodeBulletList />
-                              <EditorNodeOrderedList />
-                              <EditorNodeTaskList />
-                              <EditorNodeQuote />
-                              <EditorNodeCode />
-                              <EditorNodeTable />
-                              <Separator orientation="vertical" />
-                              <EditorFormatBold />
-                              <EditorFormatItalic />
-                              <EditorFormatStrike />
-                              <EditorFormatCode />
-                              <EditorFormatUnderline />
-                              <EditorFormatSubscript />
-                              <EditorFormatSuperscript />
-                              <Separator orientation="vertical" />
-                              <EditorNodeQuote />
-                              <EditorNodeCode />
-                              <EditorNodeTable />
-                              <Separator orientation="vertical" />
-                              <EditorLinkSelector />
-                              <EditorClearFormatting />
-                            </EditorBubbleMenu>
-                          </div>
-                        </EditorProvider>
-                      </div>
-                    </EditorProvider>
-                  </CardContent>
-                </Card>
-
-                {/* CodeBlock + Snippet */}
-                <Card className="h-full">
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                      <CodeIcon className="h-5 w-5" />
-                      CodeBlock & Snippet
-                    </CardTitle>
-                    <CardDescription>Zobrazování kódu s kopírováním a záložkami</CardDescription>
-                  </CardHeader>
-                  <CardContent className="space-y-4">
-                    <CodeBlock
-                      data={[
-                        { language: "typescript", filename: "quick-sort.ts", code: mockSnippetCode },
-                        { language: "javascript", filename: "derivace.js", code: mockCode },
-                      ]}
-                    >
-                      <CodeBlockHeader>
-                        <CodeBlockFiles>
-                          {(item) => (
-                            <CodeBlockFilename key={item.language} value={item.language}>
-                              {item.filename}
-                            </CodeBlockFilename>
-                          )}
-                        </CodeBlockFiles>
-                        <CodeBlockSelect>
-                          <CodeBlockSelectTrigger />
-                          <CodeBlockSelectValue />
-                          <CodeBlockSelectContent>
-                            {(item) => (
-                              <CodeBlockSelectItem key={item.language} value={item.language}>
-                                {item.filename}
-                              </CodeBlockSelectItem>
-                            )}
-                          </CodeBlockSelectContent>
-                        </CodeBlockSelect>
-                        <div className="flex-1" />
-                        <CodeBlockCopyButton />
-                      </CodeBlockHeader>
-                      <CodeBlockBody>
-                        {(item) => (
-                          <CodeBlockItem key={item.language} value={item.language} lineNumbers>
-                            <CodeBlockContent
-                              language={item.language as any}
-                              children={item.code}
-                            />
-                          </CodeBlockItem>
-                        )}
-                      </CodeBlockBody>
-                    </CodeBlock>
-
-                    <Snippet className="mt-4">
-                      <SnippetHeader>
-                        <SnippetTabsList>
-                          <SnippetTabsTrigger value="ts">TypeScript</SnippetTabsTrigger>
-                          <SnippetTabsTrigger value="js">JavaScript</SnippetTabsTrigger>
-                        </SnippetTabsList>
-                        <div className="flex-1" />
-                        <SnippetCopyButton value={mockSnippetCode} />
-                      </SnippetHeader>
-                      <SnippetTabsContent value="ts">
-                        <SnippetTabsContent value="js">
-                          <pre>{mockSnippetCode}</pre>
-                        </SnippetTabsContent>
-                      </SnippetTabsContent>
-                    </Snippet>
-                  </CardContent>
-                </Card>
-
-                {/* VideoPlayer */}
-                <Card className="h-full">
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                      <VideoIcon className="h-5 w-5" />
-                      VideoPlayer
-                    </CardTitle>
-                    <CardDescription>Přehrávání studijních videí</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <VideoPlayer className="w-full">
-                      <VideoPlayerContent
-                        src={mockVideoUrl}
-                        poster={mockImageUrl}
-                        className="w-full rounded-lg"
-                      />
-                      <VideoPlayerControlBar>
-                        <VideoPlayerSeekBackwardButton />
-                        <VideoPlayerPlayButton />
-                        <VideoPlayerSeekForwardButton />
-                        <VideoPlayerTimeRange />
-                        <VideoPlayerTimeDisplay />
-                        <div className="flex-1" />
-                        <VideoPlayerMuteButton />
-                        <VideoPlayerVolumeRange />
-                      </VideoPlayerControlBar>
-                    </VideoPlayer>
-                  </CardContent>
-                </Card>
-
-                {/* QRCode */}
-                <Card className="h-full">
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                      <QrCode className="h-5 w-5" />
-                      QRCode Generator
-                    </CardTitle>
-                    <CardDescription>Generování QR kódů pro sdílení</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="flex flex-col items-center gap-4">
-                      <QRCode
-                        data="https://studyhub.example.com/note/123"
-                        className="w-48 h-48"
-                      />
-                      <p className="text-sm text-muted-foreground text-center">
-                        Skenuj pro přístup k zápisu
-                      </p>
-                    </div>
-                  </CardContent>
-                </Card>
-              </div>
-            </section>
-          )}
-
-          {activeTab === "planning" && (
-            <section className="space-y-6 animate-slide-up">
-              <div className="flex items-center justify-between mb-4">
-                <div>
-                  <h2 className="text-2xl font-bold">Plánování & Testy</h2>
-                  <p className="text-gray-400">Kalendář testů, úkolů a MiniCalendar</p>
-                </div>
-              </div>
-
-              <div className="grid gap-6 lg:grid-cols-3">
-                {/* Calendar */}
-                <Card className="lg:col-span-2 h-full">
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                      <CalendarIcon className="h-5 w-5" />
-                      Kalendář testů & úkolů
-                    </CardTitle>
-                    <CardDescription>Přehled termínů s možností přidávání událostí</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <CalendarProvider>
-                      <div className="border border-white/10 rounded-lg overflow-hidden">
-                        <CalendarHeader />
-                        <CalendarBody
-                          features={mockExams.map((exam, i) => ({
-                            id: exam.id,
-                            name: `${exam.subject}: ${exam.topic}`,
-                            startAt: new Date(exam.date),
-                            endAt: new Date(exam.date),
-                            status: { id: exam.subject, name: exam.subject, color: "hsl(var(--primary))" },
-                          }))}
-                        >
-                          {({ feature }) => (
-                            <CalendarItem feature={feature} />
-                          )}
-                        </CalendarBody>
-                        <CalendarDatePagination />
-                      </div>
-                    </CalendarProvider>
-                  </CardContent>
-                </Card>
-
-                {/* MiniCalendar */}
-                <Card className="h-full">
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                      <CalendarIcon className="h-5 w-5" />
-                      MiniCalendar
-                    </CardTitle>
-                    <CardDescription>Rychlý výběr dne v postranním panelu</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <MiniCalendar days={7}>
-                      <MiniCalendarNavigation direction="prev" />
-                      <MiniCalendarDays>
-                        {(date) => <MiniCalendarDay date={date} />}
-                      </MiniCalendarDays>
-                      <MiniCalendarNavigation direction="next" />
-                    </MiniCalendar>
-                  </CardContent>
-                </Card>
-
-                {/* Upcoming Exams List */}
-                <Card className="h-full">
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                      <FileTextIcon className="h-5 w-5" />
-                      Nadcházející testy
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-3">
-                      {mockExams.map((exam) => (
-                        <div key={exam.id} className="p-3 rounded-lg bg-white/5 border border-white/10">
-                          <div className="flex items-center justify-between">
-                            <div>
-                              <Badge variant="outline" className="text-xs mb-1">{exam.subject}</Badge>
-                              <p className="font-medium">{exam.topic}</p>
-                              <p className="text-xs text-muted-foreground">{exam.date}</p>
-                            </div>
-                            <Badge variant="outline" className="text-xs">{exam.date}</Badge>
-                          </div>
-                          <p className="text-xs text-muted-foreground mt-1">{exam.description}</p>
-                        </div>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
-              </div>
-            </section>
-          )}
-
-          {activeTab === "ai" && (
-            <section className="space-y-6 animate-slide-up">
-              <div className="flex items-center justify-between mb-4">
-                <div>
-                  <h2 className="text-2xl font-bold">AI Asistent</h2>
-                  <p className="text-gray-400">Chat s AI, vysvětlování, rozklikávací myšlenkový postup</p>
-                </div>
-                <div className="flex items-center gap-2">
-                  <AIBranch
-                    branches={aiBranches}
-                    activeBranchId={activeBranchId}
-                    onSwitchBranch={(id) => setActiveBranchId(id)}
-                    onNewBranch={() => console.log("Nová větev")}
-                  />
-                </div>
-              </div>
-
-              <div className="grid gap-6 lg:grid-cols-3">
-                {/* AI Chat */}
-                <Card className="lg:col-span-2 h-[600px] flex flex-col">
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                      <BotIcon className="h-5 w-5" />
-                      AI Chat
-                    </CardTitle>
-                    <CardDescription>Chat s AI asistentem - vysvětlování, rozklikávací myšlenkový postup</CardDescription>
-                  </CardHeader>
-                  <CardContent className="flex-1 flex flex-col min-h-0">
-                    <AIConversation
-                      messages={aiMessages}
-                      onSendMessage={handleSendAIMessage}
-                      isLoading={false}
-                    />
-                  </CardContent>
-                </Card>
-
-                {/* AI Features Panel */}
-                <Card className="h-[600px] flex flex-col">
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                      <SparklesIcon2 className="h-5 w-5" />
-                      AI Funkce
-                    </CardTitle>
-                    <CardDescription>Rychlé akce a nastavení AI</CardDescription>
-                  </CardHeader>
-                  <CardContent className="flex-1 space-y-4 overflow-y-auto">
-                    <div className="space-y-3">
-                      <Button className="w-full justify-start gap-2" variant="outline">
-                        <SparklesIcon className="h-4 w-4" />
-                        <span>Vysvětlit téma</span>
-                      </Button>
-                      <Button className="w-full justify-start gap-2" variant="outline">
-                        <FileTextIcon className="h-4 w-4" />
-                        <span>Vygenerovat otázky</span>
-                      </Button>
-                      <Button className="w-full justify-start gap-2" variant="outline">
-                        <FileTextIcon className="h-4 w-4" />
-                        <span>Vytvořit tahák</span>
-                      </Button>
-                      <Button className="w-full justify-start gap-2" variant="outline">
-                        <GitBranch className="h-4 w-4" />
-                        <span>Rozklikávací myšlenkový postup</span>
-                      </Button>
-                      <Button className="w-full justify-start gap-2" variant="outline">
-                        <MessageSquare className="h-4 w-4" />
-                        <span>Přepínání variant odpovědi</span>
-                      </Button>
-                    </div>
-
-                    <Separator className="my-4" />
-
-                    <div className="space-y-3">
-                      <h4 className="text-sm font-medium text-muted-foreground">Rychlé prompty</h4>
-                      <div className="flex flex-wrap gap-2">
-                        {[
-                          "Vysvětli mi toto téma",
-                          "Generuj 5 otázek k testu",
-                          "Vytvoř tahák z poznámek",
-                          "Naproste mi učební plán",
-                          "Najdi chyby v mém kódu",
-                          "Přelož do angličtiny",
-                        ].map((prompt) => (
-                          <Button key={prompt} variant="ghost" size="sm" className="text-left">
-                            {prompt}
-                          </Button>
-                        ))}
-                      </div>
-                    </div>
-
-                    <Separator className="my-4" />
-
-                    <div className="space-y-3">
-                      <h4 className="text-sm font-medium text-muted-foreground">Nastavení AI</h4>
-                      <div className="space-y-2">
-                        <label className="flex items-center gap-2 cursor-pointer">
-                          <input type="checkbox" className="rounded border-border" defaultChecked />
-                          <span className="text-sm">Automatické citace zdrojů</span>
-                        </label>
-                        <label className="flex items-center gap-2 cursor-pointer">
-                          <input type="checkbox" className="rounded border-border" defaultChecked />
-                          <span className="text-sm">Zobrazovat myšlenkový postup</span>
-                        </label>
-                        <label className="flex items-center gap-2 cursor-pointer">
-                          <input type="checkbox" className="rounded border-border" />
-                          <span className="text-sm">Automatické generování taháků</span>
-                        </label>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              </div>
-            </section>
-          )}
-
-          {/* Footer */}
-          <footer className="mt-12 pt-6 border-t border-white/10 text-center text-xs text-gray-500">
-            <p>StudyHub UI Lab v2.0 — Testovací stránka pro Kibo UI komponenty</p>
-            <p className="mt-1">Hlavní aplikace: <a href="/" className="text-primary hover:underline">/</a></p>
-          </footer>
-        </main>
-      </div>
-    );
-}
-
-function useState<S>(initialState: S | (() => S)): [S, (newState: S | ((prev: S) => S)) => void] {
-  const [state, setState] = React.useState(initialState);
-  return [state, setState];
-}
-
-import React from "react";
+                  )}\n
+                  >\n
+                  <tab.icon className="h-4 w-4" />\n
+                  <span>{tab.label}</span>\n
+                </TabsTrigger>\n
+              ))}\n
+            </TabsList>\n
+          </Tabs>\n\n        {/* Tab Content */}\n        {activeTab === "media" && (\n          <div className="space-y-6 animate-slide-up">\n            {/* Section: Zápisy & Média */}\n            <section>\n              <div className="flex items-center justify-between mb-4">\n                <div>\n                  <h2 className="text-2xl font-bold">Zápisy & Média</h2>\n                  <p className="text-gray-400">Nástroje pro tvorbu a správu studijních materiálů</p>\n                </div>\n              </div>\n\n              <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">\n                {/* Dropzone + ImageCrop */}\n                <Card className="h-full">\n                  <CardHeader>\n                    <CardTitle className="flex items-center gap-2">\n                      <ImageIcon className="h-5 w-5" />\n                      Nahrání & Ořez fotky\n                    </CardTitle>\n                    <CardDescription>Dropzone pro nahrání + ImageCrop pro ořez</CardDescription>\n                  </CardHeader>\n                  <CardContent className="space-y-4">\n                    <Dropzone onDrop={handleDrop} accept={{ "image/*": [] }} maxFiles={1} maxSize={5 * 1024 * 1024}>\n                      <DropzoneEmptyState />\n                      <DropzoneContent />\n                    </Dropzone>\n\n                    {cropFile && (\n                      <div className="space-y-2">\n                        <ImageCrop file={cropFile} maxImageSize={5 * 1024 * 1024} onCrop={console.log}>\n                          <ImageCropContent className="max-h-64" />\n                        </ImageCrop>\n                        <div className="flex gap-2">\n                          <ImageCropApply asChild>\n                            <Button variant="primary" size="sm">Použít ořez</Button>\n                          </ImageCropApply>\n                          <ImageCropReset>\n                            <Button variant="outline" size="sm">Reset</Button>\n                          </ImageCropReset>\n                        </div>\n                      </div>\n                    )}\n                  </CardContent>\n                </Card>\n\n                {/* ImageZoom */}\n                <Card className="h-full">\n                  <CardHeader>\n                    <CardTitle className="flex items-center gap-2">\n                      <ZoomIn className="h-5 w-5" />\n                      ImageZoom\n                    </CardTitle>\n                    <CardDescription>Klikatelné přiblížení obrázku</CardDescription>\n                  </CardHeader>\n                  <CardContent>\n                    <ImageZoom className="max-w-full">\n                      <img src={mockImageUrl} alt="Demo obrázek" className="rounded-lg max-h-64" />\n                    </ImageZoom>\n                  </CardContent>\n                </Card>\n\n                {/* Editor */}\n                <Card className="h-full md:col-span-2">\n                  <CardHeader>\n                    <CardTitle className="flex items-center gap-2">\n                      <FileTextIcon className="h-5 w-5" />\n                      Editor pro zápisy\n                    </CardTitle>\n                    <CardDescription>Rich text editor s formátováním, tabulkami, kódem</CardDescription>\n                  </CardHeader>\n                  <CardContent>\n                    <EditorProvider\n                      initialContent={editorContent}\n                      onContentChange={setEditorContent}\n                      placeholder="Začni psát svůj zápis...\"\n                    >\n                      <div className="border border-white/10 rounded-lg overflow-hidden">\n                        <EditorFloatingMenu />\n                        <EditorProvider\n                          initialContent={editorContent}\n                          onContentChange={setEditorContent}\n                          placeholder="Začni psát svůj zápis...\"\n                        >\n                          <div className="border border-white/10 rounded-lg overflow-hidden">\n                            <EditorFloatingMenu />\n                            <div className="min-h-[300px] p-4 prose prose-sm dark:prose-invert max-w-none\">\n                              <EditorProvider\n                                initialContent={editorContent}\n                                onContentChange={setEditorContent}\n                              />\n                            </div>\n                            <EditorBubbleMenu>\n                              <EditorNodeText />\n                              <EditorNodeHeading1 />\n                              <EditorNodeHeading2 />\n                              <EditorNodeHeading3 />\n                              <EditorNodeBulletList />\n                              <EditorNodeOrderedList />\n                              <EditorNodeTaskList />\n                              <EditorNodeQuote />\n                              <EditorNodeCode />\n                              <EditorNodeTable />\n                              <Separator orientation="vertical" />\n                              <EditorFormatBold />\n                              <EditorFormatItalic />\n                              <EditorFormatStrike />\n                              <EditorFormatCode />\n                              <EditorFormatUnderline />\n                              <EditorFormatSubscript />\n                              <EditorFormatSuperscript />\n                              <Separator orientation="vertical" />\n                              <EditorNodeQuote />\n                              <EditorNodeCode />\n                              <EditorNodeTable />\n                              <Separator orientation="vertical" />\n                              <EditorLinkSelector />\n                              <EditorClearFormatting />\n                            </EditorBubbleMenu>\n                          </div>\n                        </EditorProvider>\n                      </div>\n                    </EditorProvider>\n                  </CardContent>\n                </Card>\n\n                {/* CodeBlock + Snippet */}\n                <Card className="h-full">\n                  <CardHeader>\n                    <CardTitle className="flex items-center gap-2">\n                      <CodeIcon className="h-5 w-5" />\n                      CodeBlock & Snippet\n                    </CardTitle>\n                    <CardDescription>Zobrazování kódu s kopírováním a záložkami</CardDescription>\n                  </CardHeader>\n                  <CardContent className="space-y-4">\n                    <CodeBlock\n                      data={[\n                        { language: "typescript", filename: "quick-sort.ts", code: mockSnippetCode },\n                        { language: "javascript", filename: "derivace.js", code: mockCode },\n                      ]}\n                    >\n                      <CodeBlockHeader>\n                        <CodeBlockFiles>\n                          {(item) => (\n                            <CodeBlockFilename key={item.language} value={item.language}>\n                              {item.filename}\n                            </CodeBlockFilename>\n                          )}\n                        </CodeBlockFiles>\n                        <CodeBlockSelect>\n                          <CodeBlockSelectTrigger />\n                          <CodeBlockSelectValue />\n                          <CodeBlockSelectContent>\n                            {(item) => (\n                              <CodeBlockSelectItem key={item.language} value={item.language}>\n                                {item.filename}\n                              </CodeBlockSelectItem>\n                            )}\n                          </CodeBlockSelectContent>\n                        </CodeBlockSelect>\n                        <div className="flex-1" />\n                        <CodeBlockCopyButton />\n                      </CodeBlockHeader>\n                      <CodeBlockBody>\n                        {(item) => (\n                          <CodeBlockItem key={item.language} value={item.language} lineNumbers>\n                            <CodeBlockContent\n                              language={item.language as any}\n                              children={item.code}\n                            />\n                          </CodeBlockItem>\n                        )}\n                      </CodeBlockBody>\n                    </CodeBlock>\n\n                    <Snippet className="mt-4">\n                      <SnippetHeader>\n                        <SnippetTabsList>\n                          <SnippetTabsTrigger value="ts">TypeScript</SnippetTabsTrigger>\n                          <SnippetTabsTrigger value=\"js\">JavaScript</SnippetTabsTrigger>\n                        </SnippetTabsList>\n                        <div className="flex-1" />\n                        <SnippetCopyButton value={mockSnippetCode} />\n                      </SnippetHeader>\n                      <SnippetTabsContent value="ts">\n                        <SnippetTabsContent value=\"js\">\n                          <pre>{mockSnippetCode}</pre>\n                        </SnippetTabsContent>\n                      </SnippetTabsContent>\n                    </Snippet>\n                  </CardContent>\n                </Card>\n\n                {/* VideoPlayer */}\n                <Card className="h-full">\n                  <CardHeader>\n                    <CardTitle className="flex items-center gap-2">\n                      <VideoIcon className="h-5 w-5" />\n                      VideoPlayer\n                    </CardTitle>\n                    <CardDescription>Přehrávání studijních videí</CardDescription>\n                  </CardHeader>\n                  <CardContent>\n                    <VideoPlayer className="w-full">\n                      <VideoPlayerContent\n                        src={mockVideoUrl}\n                        poster={mockImageUrl}\n                        className="w-full rounded-lg" />\n                      <VideoPlayerControlBar>\n                        <VideoPlayerSeekBackwardButton />\n                        <VideoPlayerPlayButton />\n                        <VideoPlayerSeekForwardButton />\n                        <VideoPlayerTimeRange />\n                        <VideoPlayerTimeDisplay />\n                        <div className="flex-1" />\n                        <VideoPlayerMuteButton />\n                        <VideoPlayerVolumeRange />\n                      </VideoPlayerControlBar>\n                    </VideoPlayer>\n                  </CardContent>\n                </Card>\n\n                {/* QRCode */}\n                <Card className="h-full">\n                  <CardHeader>\n                    <CardTitle className="flex items-center gap-2">\n                      <QrCode className="h-5 w-5" />\n                      QRCode Generator\n                    </CardTitle>\n                    <CardDescription>Generování QR kódů pro sdílení</CardDescription>\n                  </CardHeader>\n                  <CardContent>\n                    <div className="flex flex-col items-center gap-4">\n                      <QRCode\n                        data="https://studyhub.example.com/note/123"\n                        className="w-48 h-48" />\n                      <p className="text-sm text-muted-foreground text-center">\n                        Skenuj pro přístup k zápisu\n                      </p>\n                    </div>\n                  </CardContent>\n                </Card>\n              </div>\n            </section>\n          )}\n\n          {activeTab === \"planning\" && (\n            <section className="space-y-6 animate-slide-up">\n              <div className="flex items-center justify-between mb-4">\n                <div>\n                  <h2 className="text-2xl font-bold">Plánování & Testy</h2>\n                  <p className="text-gray-400">Kalendář testů, úkolů a MiniCalendar</p>\n                </div>\n              </div>\n\n              <div className=\"grid gap-6 lg:grid-cols-3\">\n                {/* Calendar */}\n                <Card className="lg:col-span-2 h-full">\n                  <CardHeader>\n                    <CardTitle className="flex items-center gap-2">\n                      <CalendarIcon className="h-5 w-5" />\n                      Kalendář testů & úkolů\n                    </CardTitle>\n                    <CardDescription>Přehled termínů s možností přidávání událostí</CardDescription>\n                  </CardHeader>\n                  <CardContent>\n                    <CalendarProvider>\n                      <div className=\"border border-white/10 rounded-lg overflow-hidden\">\n                        <CalendarHeader />\n                        <CalendarBody\n                          features={mockExams.map((exam, i) => ({\n                            id: exam.id,\n                            name: `${exam.subject}: ${exam.topic}`,\n                            startAt: new Date(exam.date),\n                            endAt: new Date(exam.date),\n                            status: { id: exam.subject, name: exam.subject, color: \"hsl(var(--primary))\" },\n                          }))}\n                        >\n                          {({ feature }) => (\n                            <CalendarItem feature={feature} />\n                          )}\n                        </CalendarBody>\n                        <CalendarDatePagination />\n                      </div>\n                    </CalendarProvider>\n                  </CardContent>\n                </Card>\n\n                {/* MiniCalendar */}\n                <Card className="h-full">\n                  <CardHeader>\n                    <CardTitle className=\"flex items-center gap-2\">\n                      <CalendarIcon className=\"h-5 w-5\" />\n                      MiniCalendar\n                    </CardTitle>\n                    <CardDescription>Rychlý výběr dne v postranním panelu</CardDescription>\n                  </CardHeader>\n                  <CardContent>\n                    <MiniCalendar days={7}>\n                      <MiniCalendarNavigation direction=\"prev\" />\n                      <MiniCalendarDays>\n                        {(date) => <MiniCalendarDay date={date} />}\n                      </MiniCalendarDays>\n                      <MiniCalendarNavigation direction=\"next\" />\n                    </MiniCalendar>\n                  </CardContent>\n                </Card>\n\n                {/* Upcoming Exams List */}\n                <Card className=\"h-full\">\n                  <CardHeader>\n                    <CardTitle className=\"flex items-center gap-2\">\n                      <FileTextIcon className=\"h-5 w-5\" />\n                      Nadcházející testy\n                    </CardTitle>\n                  </CardHeader>\n                  <CardContent>\n                    <div className=\"space-y-3\">\n                      {mockExams.map((exam) => (\n                        <div key={exam.id} className=\"p-3 rounded-lg bg-white/5 border border-white/10\">\n                          <div className="flex items-center justify-between">\n                            <div>\n                              <Badge variant=\"outline\" className=\"text-xs mb-1\">{exam.subject}</Badge>\n                              <p className=\"font-medium\">{exam.topic}</p>\n                              <p className=\"text-xs text-muted-foreground\">{exam.date}</p>\n                            </div>\n                            <Badge variant=\"outline\" className=\"text-xs\">{exam.date}</Badge>\n                          </div>\n                          <p className=\"text-xs text-muted-foreground mt-1\">{exam.description}</p>\n                        </div>\n                      ))}\n                    </div>\n                  </CardContent>\n                </Card>\n              </div>\n            </section>\n          )\n\n          {activeTab === \"ai\" && (\n            <section className=\"space-y-6 animate-slide-up\">\n              <div className=\"flex items-center justify-between mb-4\">\n                <div>\n                  <h2 className=\"text-2xl font-bold\">AI Asistent</h2>\n                  <p className=\"text-gray-400\">Chat s AI, vysvětlování, rozklikávací myšlenkový postup</p>\n                </div>\n                <div className=\"flex items-center gap-2\">\n                  <AIBranch\n                    branches={aiBranches}\n                    activeBranchId={activeBranchId}\n                    onSwitchBranch={(id) => setActiveBranchId(id)}\n                    onNewBranch={() => console.log(\"Nová větev\")}\n                  />\n                </div>\n              </div>\n\n              <div className=\"grid gap-6 lg:grid-cols-3\">\n                {/* AI Chat */}\n                <Card className=\"lg:col-span-2 h-[600px] flex flex-col\">\n                  <CardHeader>\n                    <CardTitle className=\"flex items-center gap-2\">\n                      <BotIcon className=\"h-5 w-5\" />\n                      AI Chat\n                    </CardTitle>\n                    <CardDescription>Chat s AI asistentem - vysvětlování, rozklikávací myšlenkový postup</CardDescription>\n                  </CardHeader>\n                  <CardContent className=\"flex-1 flex flex-col min-h-0\">\n                    <AIConversation\n                      messages={aiMessages}\n                      onSendMessage={handleSendAIMessage}\n                      isLoading={false}\n                    />\n                  </CardContent>\n                </Card>\n\n                {/* AI Features Panel */}\n                <Card className=\"h-[600px] flex flex-col\">\n                  <CardHeader>\n                    <CardTitle className=\"flex items-center gap-2\">\n                      <SparklesIcon2 className=\"h-5 w-5\" />\n                      AI Funkce\n                    </CardTitle>\n                    <CardDescription>Rychlé akce a nastavení AI</CardDescription>\n                  </CardHeader>\n                  <CardContent className=\"flex-1 space-y-4 overflow-y-auto\">\n                    <div className=\"space-y-3\">\n                      <Button className=\"w-full justify-start gap-2\" variant=\"outline\">\n                        <SparklesIcon className=\"h-4 w-4\" />\n                        <span>Vysvětlit téma</span>\n                      </Button>\n                      <Button className=\"w-full justify-start gap-2\" variant=\"outline\">\n                        <FileTextIcon className=\"h-4 w-4\" />\n                        <span>Vygenerovat otázky</span>\n                      </Button>\n                      <Button className=\"w-full justify-start gap-2\" variant=\"outline\">\n                        <FileTextIcon className=\"h-4 w-4\" />\n                        <span>Vytvořit tahák</span>\n                      </Button>\n                      <Button className=\"w-full justify-start gap-2\" variant=\"outline\">\n                        <GitBranch className=\"h-4 w-4\" />\n                        <span>Rozklikávací myšlenkový postup</span>\n                      </Button>\n                      <Button className=\"w-full justify-start gap-2\" variant=\"outline\">\n                        <MessageSquare className=\"h-4 w-4\" />\n                        <span>Přepínání variant odpovědi</span>\n                      </Button>\n                    </div>\n\n                    <Separator className=\"my-4\" />\n\n                    <div className=\"space-y-3\">\n                      <h4 className=\"text-sm font-medium text-muted-foreground\">Rychlé prompty</h4>\n                      <div className=\"flex flex-wrap gap-2\">\n                        {[\n                          \"Vysvětli mi toto téma\",\n                          \"Generuj 5 otázek k testu\",\n                          \"Vytvoř tahák z poznámek\",\n                          \"Naproste mi učební plán\",\n                          \"Najdi chyby v mém kódu\",\n                          \"Přelož do angličtiny\",\n                        ].map((prompt) => (\n                          <Button key={prompt} variant=\"ghost\" size=\"sm\" className=\"text-left\">\n                            {prompt}\n                          </Button>\n                        ))\n                      </div>\n                    </div>\n\n                    <Separator className=\"my-4\" />\n\n                    <div className=\"space-y-3\">\n                      <h4 className=\"text-sm font-medium text-muted-foreground\">Nastavení AI</h4>\n                      <div className=\"space-y-2\">\n                        <label className=\"flex items-center gap-2 cursor-pointer\">\n                          <input type=\"checkbox\" className=\"rounded border-border\" defaultChecked />\n                          <span className=\"text-sm\">Automatické citace zdrojů</span>\n                        </label>\n                        <label className=\"flex items-center gap-2 cursor-pointer\">\n                          <input type=\"checkbox\" className=\"rounded border-border\" defaultChecked />\n                          <span className=\"text-sm\">Zobrazovat myšlenkový postup</span>\n                        </label>\n                        <label className=\"flex items-center gap-2 cursor-pointer\">\n                          <input type=\"checkbox\" className=\"rounded border-border\" />\n                          <span className=\"text-sm\">Automatické generování taháků</span>\n                        </label>\n                      </div>\n                    </div>\n                  </CardContent>\n                </Card>\n              </div>\n            </section>\n          )\n\n          {/* Footer */}\n          <footer className=\"mt-12 pt-6 border-t border-white/10 text-center text-xs text-gray-500\">\n            <p>StudyHub UI Lab v2.0 — Testovací stránka pro Kibo UI komponenty</p>\n            <p className=\"mt-1\">Hlavní aplikace: <a href=\"/\" className=\"text-primary hover:underline\">/</a></p>\n          </footer>\n        </main>\n      </div>\n    );\n}\n\nfunction useState<S>(initialState: S | (() => S)): [S, (newState: S | ((prev: S) => S)) => void] {\n  const [state, setState] = React.useState(initialState);\n  return [state, setState];\n}\n\nimport React from \"react\";"
