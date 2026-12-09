@@ -10,6 +10,7 @@ import { Badge } from "../components/ui/badge";
 import { Separator } from "../components/ui/separator";
 import { ScrollArea } from "../components/ui/scroll-area";
 import { Toaster } from "../components/ui/toaster";
+import { Link } from "react-router-dom";
 import {
   Home,
   Info,
@@ -81,21 +82,21 @@ export default function AppShell() {
 
   const [showAuthModal, setShowAuthModal] = useState(false);
   const [showProfileModal, setShowProfileModal] = useState(false);
-  [showTimetableModal, setShowTimetableModal] = useState(false);
-  [showAdminModal, setShowAdminModal] = useState(false);
-  [showSettingsModal, setShowSettingsModal] = useState(false);
-  [showDonateModal, setShowDonateModal] = useState(false);
-  [showChangelogModal, setShowChangelogModal] = useState(false);
-  [showPrivacyModal, setShowPrivacyModal] = useState(false);
-  [showTermsModal, setShowTermsModal] = useState(false);
-  [showSuggestionsModal, setShowSuggestionsModal] = useState(false);
-  [showQuickCaptureSubjectModal, setShowQuickCaptureSubjectModal] = useState(false);
-  [showQuickCaptureExamModal, setShowQuickCaptureExamModal] = useState(false);
-  [showPreferencesModal, setShowPreferencesModal] = useState(false);
-  [mobileChatOpen, setMobileChatOpen] = useState(false);
-  [subjectsDropdownOpen, setSubjectsDropdownOpen] = useState(false);
-  [classesDropdownOpen, setClassesDropdownOpen] = useState(false);
-  [lightboxImage, setLightboxImage] = useState<string | null>(null);
+  const [showTimetableModal, setShowTimetableModal] = useState(false);
+  const [showAdminModal, setShowAdminModal] = useState(false);
+  const [showSettingsModal, setShowSettingsModal] = useState(false);
+  const [showDonateModal, setShowDonateModal] = useState(false);
+  const [showChangelogModal, setShowChangelogModal] = useState(false);
+  const [showPrivacyModal, setShowPrivacyModal] = useState(false);
+  const [showTermsModal, setShowTermsModal] = useState(false);
+  const [showSuggestionsModal, setShowSuggestionsModal] = useState(false);
+  const [showQuickCaptureSubjectModal, setShowQuickCaptureSubjectModal] = useState(false);
+  const [showQuickCaptureExamModal, setShowQuickCaptureExamModal] = useState(false);
+  const [showPreferencesModal, setShowPreferencesModal] = useState(false);
+  const [mobileChatOpen, setMobileChatOpen] = useState(false);
+  const [subjectsDropdownOpen, setSubjectsDropdownOpen] = useState(false);
+  const [classesDropdownOpen, setClassesDropdownOpen] = useState(false);
+  const [lightboxImage, setLightboxImage] = useState<string | null>(null);
 
   const chatSidebarRef = useRef<HTMLAsideElement>(null);
 
@@ -360,6 +361,13 @@ export default function AppShell() {
                       <DropdownMenuItem onClick={() => setShowPreferencesModal(true)}>
                         <Settings className="w-4 h-4 mr-2" />
                         Vzhled a nastavení
+                      </DropdownMenuItem>
+                      <DropdownMenuSeparator />
+                      <DropdownMenuItem asChild>
+                        <Link to="/ui-lab" className="flex items-center gap-2 w-full">
+                          <Layout className="w-4 h-4" />
+                          UI Lab
+                        </Link>
                       </DropdownMenuItem>
                       <DropdownMenuSeparator />
                       {isAdmin(user?.email || "") && (
