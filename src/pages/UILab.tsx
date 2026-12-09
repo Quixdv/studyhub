@@ -50,7 +50,6 @@ import {
   Code as CodeIcon,
   Brain,
   Zap,
-  MessageSquare,
   FileText as FileTextIcon,
   Calendar as CalendarIcon2,
   Image as ImageIcon,
