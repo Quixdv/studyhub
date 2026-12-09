@@ -141,7 +141,6 @@ export default function UILab() {
     };
     setAiMessages(prev => [...prev, userMessage]);
 
-    // Simulate AI response
     setTimeout(() => {
       const aiResponse: AIMessageData = {
         id: (Date.now() + 1).toString(),
@@ -178,7 +177,6 @@ export default function UILab() {
 
   return (
     <div className="min-h-screen bg-studyhub-bg flex flex-col">
-      {/* Header */}
       <header className="border-b border-white/10 bg-studyhub-bg/80 backdrop-blur-xl sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4">
           <div className="flex items-center justify-between h-16">
@@ -201,9 +199,7 @@ export default function UILab() {
         </div>
       </header>
 
-      {/* Main Content */}
       <main className="flex-1 max-w-7xl mx-auto px-4 py-6 w-full">
-        {/* Tab Navigation */}
         <div className="mb-6">
           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
             <TabsList className="grid w-full grid-cols-3 bg-studyhub-card border border-white/10 rounded-xl p-1">
@@ -224,10 +220,8 @@ export default function UILab() {
           </Tabs>
         </div>
 
-        {/* Tab Content */}
         {activeTab === "media" && (
           <div className="space-y-6 animate-slide-up">
-            {/* Section: Zápisy & Média */}
             <section>
               <div className="flex items-center justify-between mb-4">
                 <div>
@@ -237,7 +231,6 @@ export default function UILab() {
               </div>
 
               <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                {/* Dropzone + ImageCrop */}
                 <Card className="h-full">
                   <CardHeader>
                     <CardTitle className="flex items-center gap-2">
@@ -270,7 +263,6 @@ export default function UILab() {
                   </CardContent>
                 </Card>
 
-                {/* ImageZoom */}
                 <Card className="h-full">
                   <CardHeader>
                     <CardTitle className="flex items-center gap-2">
@@ -286,7 +278,6 @@ export default function UILab() {
                   </CardContent>
                 </Card>
 
-                {/* Editor */}
                 <Card className="h-full md:col-span-2">
                   <CardHeader>
                     <CardTitle className="flex items-center gap-2">
@@ -350,7 +341,6 @@ export default function UILab() {
                   </CardContent>
                 </Card>
 
-                {/* CodeBlock + Snippet */}
                 <Card className="h-full">
                   <CardHeader>
                     <CardTitle className="flex items-center gap-2">
@@ -372,7 +362,7 @@ export default function UILab() {
                             <CodeBlockFilename key={item.language} value={item.language}>
                               {item.filename}
                             </CodeBlockFilename>
-                          )
+                          )}
                         </CodeBlockFiles>
                         <CodeBlockSelect>
                           <CodeBlockSelectTrigger />
@@ -382,7 +372,7 @@ export default function UILab() {
                               <CodeBlockSelectItem key={item.language} value={item.language}>
                                 {item.filename}
                               </CodeBlockSelectItem>
-                            )
+                            )}
                           </CodeBlockSelectContent>
                         </CodeBlockSelect>
                         <div className="flex-1" />
@@ -396,7 +386,7 @@ export default function UILab() {
                               children={item.code}
                             />
                           </CodeBlockItem>
-                        )
+                        )}
                       </CodeBlockBody>
                     </CodeBlock>
 
@@ -419,7 +409,6 @@ export default function UILab() {
                   </CardContent>
                 </Card>
 
-                {/* VideoPlayer */}
                 <Card className="h-full">
                   <CardHeader>
                     <CardTitle className="flex items-center gap-2">
@@ -449,7 +438,6 @@ export default function UILab() {
                   </CardContent>
                 </Card>
 
-                {/* QRCode */}
                 <Card className="h-full">
                   <CardHeader>
                     <CardTitle className="flex items-center gap-2">
@@ -484,7 +472,6 @@ export default function UILab() {
             </div>
 
             <div className="grid gap-6 lg:grid-cols-3">
-              {/* Calendar */}
               <Card className="lg:col-span-2 h-full">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
@@ -516,7 +503,6 @@ export default function UILab() {
                 </CardContent>
               </Card>
 
-              {/* MiniCalendar */}
               <Card className="h-full">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
@@ -536,7 +522,6 @@ export default function UILab() {
                 </CardContent>
               </Card>
 
-              {/* Upcoming Exams List */}
               <Card className="h-full">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
@@ -583,7 +568,6 @@ export default function UILab() {
             </div>
 
             <div className="grid gap-6 lg:grid-cols-3">
-              {/* AI Chat */}
               <Card className="lg:col-span-2 h-[600px] flex flex-col">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
@@ -601,7 +585,6 @@ export default function UILab() {
                 </CardContent>
               </Card>
 
-              {/* AI Features Panel */}
               <Card className="h-[600px] flex flex-col">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
@@ -679,7 +662,6 @@ export default function UILab() {
           </section>
         )}
 
-        {/* Footer */}
         <footer className="mt-12 pt-6 border-t border-white/10 text-center text-xs text-gray-500">
           <p>StudyHub UI Lab v2.0 — Testovací stránka pro Kibo UI komponenty</p>
           <p className="mt-1">Hlavní aplikace: <a href="/" className="text-primary hover:underline">/</a></p>
