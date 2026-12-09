@@ -68,7 +68,7 @@ const mockAIConversation: AIMessageData[] = [
       { id: "1", title: "Matematika - Derivace", type: "note", excerpt: "Derivace funkce f(x) = x² je f'(x) = 2x.", subject: "MAT" },
     ],
     suggestions: ["Generovat příklady na derivace", "Vysvětlit derivaci složených funkcí", "Vytvořit test z derivací"],
-  };
+      }
 
 const mockAIBranches = [
   { id: "main", label: "Hlavní větev", isActive: true },
