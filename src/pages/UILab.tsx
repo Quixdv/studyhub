@@ -48,7 +48,6 @@ import {
   Volume2,
   FileText,
   Code as CodeIcon,
-  GitBranch,
   Brain,
   Zap,
   MessageSquare,
