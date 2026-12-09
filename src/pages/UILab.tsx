@@ -22,7 +22,7 @@ import { Snippet, SnippetHeader, SnippetTabsList, SnippetTabsTrigger, SnippetTab
 import { QRCode } from "@/components/kibo-ui/qr-code";
 
 // Calendar components
-import { CalendarProvider, CalendarHeader, CalendarBody, CalendarDatePicker, CalendarMonthPicker, CalendarYearPicker, CalendarDatePagination, CalendarBody, CalendarItem, CalendarDate, CalendarDatePicker, CalendarMonthPicker, CalendarYearPicker, CalendarDatePagination, CalendarHeader, CalendarBody, CalendarItem } from "/@/components/kibo-ui/calendar";
+import { CalendarProvider, CalendarHeader, CalendarBody, CalendarDatePicker, CalendarMonthPicker, CalendarYearPicker, CalendarDatePagination, CalendarItem, CalendarDate } from "@/components/kibo-ui/calendar";
 import { MiniCalendar, MiniCalendarNavigation, MiniCalendarDays, MiniCalendarDay } from "@/components/kibo-ui/mini-calendar";
 
 // AI Components
