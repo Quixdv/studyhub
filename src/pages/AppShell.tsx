@@ -702,18 +702,18 @@ export default function AppShell() {
       </SidebarProvider>
 
       {/* Modals */}
-      <ProfileModal onClose={() => setShowProfileModal(false)} />
-      <TimetableModal onClose={() => setShowTimetableModal(false)} />
-      <SettingsModal onClose={() => setShowSettingsModal(false)} />
-      <DonateModal onClose={() => setShowDonateModal(false)} />
-      <ChangelogModal onClose={() => setShowChangelogModal(false)} />
+      {showProfileModal && <ProfileModal onClose={() => setShowProfileModal(false)} />}
+      {showTimetableModal && <TimetableModal onClose={() => setShowTimetableModal(false)} />}
+      {showSettingsModal && <SettingsModal onClose={() => setShowSettingsModal(false)} />}
+      {showDonateModal && <DonateModal onClose={() => setShowDonateModal(false)} />}
+      {showChangelogModal && <ChangelogModal onClose={() => setShowChangelogModal(false)} />}
       {lightboxImage && <ImageLightbox src={lightboxImage} onClose={() => setLightboxImage(null)} />}
-      <PrivacyModal onClose={() => setShowPrivacyModal(false)} />
-      <TermsModal onClose={() => setShowTermsModal(false)} />
-      <SuggestionsModal onClose={() => setShowSuggestionsModal(false)} />
-      <QuickCaptureSubjectModal onClose={() => setShowQuickCaptureSubjectModal(false)} />
-      <QuickCaptureExamModal onClose={() => setShowQuickCaptureExamModal(false)} />
-      <PreferencesModal onClose={() => setShowPreferencesModal(false)} />
+      {showPrivacyModal && <PrivacyModal onClose={() => setShowPrivacyModal(false)} />}
+      {showTermsModal && <TermsModal onClose={() => setShowTermsModal(false)} />}
+      {showSuggestionsModal && <SuggestionsModal onClose={() => setShowSuggestionsModal(false)} />}
+      {showQuickCaptureSubjectModal && <QuickCaptureSubjectModal onClose={() => setShowQuickCaptureSubjectModal(false)} />}
+      {showQuickCaptureExamModal && <QuickCaptureExamModal onClose={() => setShowQuickCaptureExamModal(false)} />}
+      {showPreferencesModal && <PreferencesModal onClose={() => setShowPreferencesModal(false)} />}
 
     </ThemeProvider>
     </div>
