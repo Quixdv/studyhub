@@ -65,7 +65,6 @@ export default function AppShell() {
     toggleFocusMode,
   } = useApp();
 
-  const [showAuthModal, setShowAuthModal] = useState(false);
   const [showProfileModal, setShowProfileModal] = useState(false);
   const [showTimetableModal, setShowTimetableModal] = useState(false);
   const [showSettingsModal, setShowSettingsModal] = useState(false);
@@ -77,7 +76,6 @@ export default function AppShell() {
   const [showQuickCaptureSubjectModal, setShowQuickCaptureSubjectModal] = useState(false);
   const [showQuickCaptureExamModal, setShowQuickCaptureExamModal] = useState(false);
   const [showPreferencesModal, setShowPreferencesModal] = useState(false);
-  const [showAdminModal, setShowAdminModal] = useState(false);
   const [mobileChatOpen, setMobileChatOpen] = useState(false);
   const [lightboxImage, setLightboxImage] = useState<string | null>(null);
   const [compactMode, setCompactMode] = useState(false);
