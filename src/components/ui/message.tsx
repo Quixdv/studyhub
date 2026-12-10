@@ -1,10 +1,6 @@
 "use client";
 
-import * as React from "react";
 import { cn } from "@/lib/utils";
-import { Avatar, AvatarFallback, AvatarImage } from "./avatar";
-import { Badge } from "./badge";
-import { ScrollArea } from "./scroll-area";
 
 interface MessageProps {
   author: string;
