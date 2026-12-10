@@ -5,8 +5,7 @@ import { useAuth } from "@/context/AuthContext";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Loader2, Eye, EyeOff } from "lucide-react";
-
-const DEV_BYPASS_AUTH = true;
+import { CLASS_LIST } from "@/lib/utils";
 
 export default function LoginPage({ initialTab = "login" }: { initialTab?: "login" | "register" }) {
   const { login, register } = useAuth();
