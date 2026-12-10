@@ -3,7 +3,7 @@ import { Button } from "./ui/button";
 import { Card, CardContent } from "./ui/card";
 import { Badge } from "./ui/badge";
 import { X, Calendar, Zap } from "lucide-react";
-import { SUBJECT_NAMES, getSubjectName, getSubjectColor } from "../lib/utils";
+import { SUBJECT_NAMES, getSubjectColor } from "../lib/utils";
 import { cn } from "../lib/utils";
 
 interface QuickCaptureExamModalProps {
@@ -11,7 +11,7 @@ interface QuickCaptureExamModalProps {
 }
 
 export default function QuickCaptureExamModal({ onClose }: QuickCaptureExamModalProps) {
-  const { activeClass, addQuickCapture, playSound } = useApp();
+  const { playSound } = useApp();
 
   const handleSelectSubject = (subject: string) => {
     window.dispatchEvent(new CustomEvent("quick-capture-exam", { detail: { subject } }));

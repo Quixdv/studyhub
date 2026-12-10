@@ -4,10 +4,10 @@ import { api } from "../lib/api";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Textarea } from "./ui/textarea";
-import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
+import { Card, CardContent, CardTitle } from "./ui/card";
 import { Badge } from "./ui/badge";
-import { X, Lightbulb, Send, Vote, Check, Loader2 } from "lucide-react";
-import { formatRelativeTime, isAdmin } from "../lib/utils";
+import { X, Lightbulb, Send, Vote, Plus } from "lucide-react";
+import { formatRelativeTime } from "../lib/utils";
 import { cn } from "../lib/utils";
 
 interface SuggestionsModalProps {

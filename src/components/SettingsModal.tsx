@@ -2,9 +2,8 @@ import { useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
-import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
-import { X, Save, Key, Eye, EyeOff, Loader2 } from "lucide-react";
-import { cn } from "../lib/utils";
+import { Card, CardContent, CardTitle } from "./ui/card";
+import { X, Save, Key, Eye, EyeOff } from "lucide-react";
 
 interface SettingsModalProps {
   onClose: () => void;

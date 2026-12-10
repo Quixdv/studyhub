@@ -1,19 +1,17 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useApp } from "../context/AppContext";
 import { api } from "../lib/api";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "./ui/tabs";
 import { Button } from "./ui/button";
 import { Badge } from "./ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
+import { Card, CardContent, CardTitle } from "./ui/card";
 import { Input } from "./ui/input";
 import { Textarea } from "./ui/textarea";
-import { ScrollArea } from "./ui/scroll-area";
-import { Separator } from "./ui/separator";
 import { Alert, AlertDescription } from "./ui/alert";
 import { Checkbox } from "./ui/checkbox";
-import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
+import { Avatar, AvatarFallback } from "./ui/avatar";
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator } from "./ui/dropdown-menu";
-import { getSubjectName, getSubjectColor, NOTE_TYPES, SUBJECT_NAMES } from "../lib/utils";
+import { getSubjectName, getSubjectColor, NOTE_TYPES } from "../lib/utils";
 import {
   Plus,
   FileText,
@@ -22,17 +20,14 @@ import {
   Zap,
   Inbox,
   Send,
-  Loader2,
   Lightbulb,
   FilePenLine,
   ListChecks,
-  ChevronDown,
   MoreHorizontal,
   Trash2,
   Edit,
   ThumbsUp,
-  Download,
-  Image as ImageIcon,
+  X,
 } from "lucide-react";
 import { cn } from "../lib/utils";
 

@@ -3,7 +3,7 @@ import { Button } from "./ui/button";
 import { Card, CardContent } from "./ui/card";
 import { Badge } from "./ui/badge";
 import { X, BookOpen, Zap } from "lucide-react";
-import { SUBJECT_NAMES, getSubjectName, getSubjectColor } from "../lib/utils";
+import { SUBJECT_NAMES, getSubjectColor } from "../lib/utils";
 import { cn } from "../lib/utils";
 
 interface QuickCaptureSubjectModalProps {
@@ -11,7 +11,7 @@ interface QuickCaptureSubjectModalProps {
 }
 
 export default function QuickCaptureSubjectModal({ onClose }: QuickCaptureSubjectModalProps) {
-  const { activeClass, addQuickCapture, playSound } = useApp();
+  const { playSound } = useApp();
 
   const handleSelectSubject = (subject: string) => {
     // This would open a note form with the subject pre-filled

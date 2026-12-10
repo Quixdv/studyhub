@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import { useApp } from "../context/AppContext";
 import { Button } from "./ui/button";
@@ -7,9 +7,7 @@ import { Textarea } from "./ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Badge } from "./ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
-import { Separator } from "./ui/separator";
-import { Alert, AlertDescription } from "./ui/alert";
-import { formatDate, getSubjectName, isAdmin } from "../lib/utils";
+import { formatDate, getSubjectColor, isAdmin } from "../lib/utils";
 import {
   X,
   Edit,
@@ -19,7 +17,9 @@ import {
   Award,
   Lock,
   Upload,
-  Loader2,
+  Shield,
+  MessageSquare,
+  ThumbsUp,
 } from "lucide-react";
 import { cn } from "../lib/utils";
 
@@ -49,9 +49,7 @@ export default function ProfileModal({ onClose }: ProfileModalProps) {
     avatar_url: user?.avatar_url || "",
   });
   const [saving, setSaving] = useState(false);
-  const [uploading, setUploading] = useState(false);
   const [deleting, setDeleting] = useState(false);
-  const [error, setError] = useState("");
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
 
   const userNotes = state.notes.filter(n => n.author_email === user?.email && !n.deleted_at).length;
@@ -328,6 +326,3 @@ function BadgeCard({ badge, earned }: { badge: any; earned: boolean }) {
     </div>
   );
 }
-
-// Need to import MessageSquare and ThumbsUp
-import { MessageSquare, ThumbsUp } from "lucide-react";

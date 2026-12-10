@@ -1,9 +1,7 @@
 import { useState, useEffect } from "react";
 import { Button } from "./ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { RadioGroup, RadioGroupItem } from "./ui/radio-group";
-import { Label } from "./ui/label";
-import { X, Monitor, Sun, Moon, Palette, Hash, Layout, Save, Loader2 } from "lucide-react";
+import { X, Monitor, Sun, Moon, Palette, Hash, Layout, Save } from "lucide-react";
 import { cn } from "../lib/utils";
 
 interface PreferencesModalProps {
