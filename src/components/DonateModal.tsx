@@ -1,7 +1,6 @@
 import { Button } from "./ui/button";
 import { Card, CardContent } from "./ui/card";
 import { X, Coffee, Heart, Bitcoin, Wallet, Send } from "lucide-react";
-import { cn } from "../lib/utils";
 
 interface DonateModalProps {
   onClose: () => void;

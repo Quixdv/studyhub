@@ -50,7 +50,6 @@ import GlobalSearchView from "@/components/GlobalSearchView";
 import SubjectContentView from "@/components/SubjectContentView";
 import ProfileModal from "@/components/ProfileModal";
 import TimetableModal from "@/components/TimetableModal";
-import AdminModal from "@/components/AdminModal";
 import SettingsModal from "@/components/SettingsModal";
 import DonateModal from "@/components/DonateModal";
 import ChangelogModal from "@/components/ChangelogModal";
@@ -86,7 +85,6 @@ export default function AppShell() {
   const [showAuthModal, setShowAuthModal] = useState(false);
   const [showProfileModal, setShowProfileModal] = useState(false);
   const [showTimetableModal, setShowTimetableModal] = useState(false);
-  const [showAdminModal, setShowAdminModal] = useState(false);
   const [showSettingsModal, setShowSettingsModal] = useState(false);
   const [showDonateModal, setShowDonateModal] = useState(false);
   const [showChangelogModal, setShowChangelogModal] = useState(false);

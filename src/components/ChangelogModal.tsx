@@ -1,6 +1,6 @@
 import { Button } from "./ui/button";
-import { Card, CardContent } from "./ui/card";
-import { X, CheckCircle, Plus, Zap, Bug, Trash2 } from "lucide-react";
+import { Card } from "./ui/card";
+import { X, Plus, Zap, Bug, Trash2 } from "lucide-react";
 import { cn } from "../lib/utils";
 
 interface ChangelogModalProps {

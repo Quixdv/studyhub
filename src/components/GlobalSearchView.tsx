@@ -1,22 +1,19 @@
 import { useState, useEffect, useRef } from "react";
 import { useApp } from "../context/AppContext";
 import { api } from "../lib/api";
-import { Input } from "./ui/input";
 import { Button } from "./ui/button";
 import { Badge } from "./ui/badge";
 import { Card, CardContent } from "./ui/card";
-import { ScrollArea } from "./ui/scroll-area";
-import { Separator } from "./ui/separator";
 import { Highlighter } from "./Highlighter";
 import { getSubjectName, getSubjectColor } from "../lib/utils";
-import { Search, X, Filter, Image, FileText, HelpCircle, Clock, BookOpen, Zap } from "lucide-react";
+import { Search, X, Filter, Image, FileText, HelpCircle, Clock, Zap } from "lucide-react";
 import { cn } from "../lib/utils";
 
 type SearchKind = "all" | "note" | "exam" | "qa";
 type SearchFilter = { kind: SearchKind; onlyMyClass: boolean };
 
 export default function GlobalSearchView() {
-  const { activeClass, state, setCurrentView } = useApp();
+  const { activeClass, setCurrentView } = useApp();
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
@@ -88,15 +85,6 @@ export default function GlobalSearchView() {
       }
     } catch {
       setOcrStatus("Chyba při indexování");
-    }
-  };
-
-  const getResultIcon = (kind: string) => {
-    switch (kind) {
-      case "note": return <FileText className="w-4 h-4" />;
-      case "exam": return <Clock className="w-4 h-4" />;
-      case "qa": return <HelpCircle className="w-4 h-4" />;
-      default: return <Search className="w-4 h-4" />;
     }
   };
 
