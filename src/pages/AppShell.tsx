@@ -140,8 +140,8 @@ export default function AppShell() {
 
   return (
     <div className="min-h-screen bg-studyhub-bg flex flex-col">
-      <SidebarProvider defaultOpen={true}>
-        <TooltipProvider delayDuration={0}>
+      <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+        <SidebarProvider defaultOpen={true}>
           <div
             className="group/sidebar-wrapper flex min-h-svh w-full has-[[data-variant=inset]]:bg-sidebar"
             style={{
@@ -717,6 +717,22 @@ export default function AppShell() {
             </SidebarInset>
           </div>
       </SidebarProvider>
+
+      {/* Modals */}
+      <ProfileModal open={showProfileModal} onClose={() => setShowProfileModal(false)} />
+      <TimetableModal open={showTimetableModal} onClose={() => setShowTimetableModal(false)} />
+      <SettingsModal open={showSettingsModal} onClose={() => setShowSettingsModal(false)} />
+      <DonateModal open={showDonateModal} onClose={() => setShowDonateModal(false)} />
+      <ChangelogModal open={showChangelogModal} onClose={() => setShowChangelogModal(false)} />
+      <ImageLightbox image={lightboxImage} onClose={() => setLightboxImage(null)} />
+      <PrivacyModal open={showPrivacyModal} onClose={() => setShowPrivacyModal(false)} />
+      <TermsModal open={showTermsModal} onClose={() => setShowTermsModal(false)} />
+      <SuggestionsModal open={showSuggestionsModal} onClose={() => setShowSuggestionsModal(false)} />
+      <QuickCaptureSubjectModal open={showQuickCaptureSubjectModal} onClose={() => setShowQuickCaptureSubjectModal(false)} />
+      <QuickCaptureExamModal open={showQuickCaptureExamModal} onClose={() => setShowQuickCaptureExamModal(false)} />
+      <PreferencesModal open={showPreferencesModal} onClose={() => setShowPreferencesModal(false)} />
+
+    </ThemeProvider>
     </div>
   );
 }
