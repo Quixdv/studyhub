@@ -726,7 +726,6 @@ export default function AppShell() {
               </div>
             </SidebarInset>
           </div>
-        </TooltipProvider>
       </SidebarProvider>
     </div>
   );
