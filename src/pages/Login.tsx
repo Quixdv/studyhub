@@ -3,20 +3,8 @@
 import { useState } from "react";
 import { useAuth } from "@/context/AuthContext";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { X, Loader2, Eye, EyeOff } from "lucide-react";
-import { CLASS_LIST } from "@/lib/utils";
-import { cn } from "@/lib/utils";
-
-interface LoginPageProps {
-  onClose?: () => void;
-  initialTab?: "login" | "register";
-}
+import { Loader2, Eye, EyeOff } from "lucide-react";
 
 const DEV_BYPASS_AUTH = true;
 
