@@ -116,7 +116,6 @@ export default function LoginPage({ initialTab = "login" }: { initialTab?: "logi
                           autoComplete="email"
                           disabled={loading}
                           className="input-field pl-7 pr-10"
-                          autoComplete="email"
                         />
                         <span className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs">@spselit.cz</span>
                       </div>
@@ -135,7 +134,6 @@ export default function LoginPage({ initialTab = "login" }: { initialTab?: "logi
                           autoComplete="current-password"
                           disabled={loading}
                           className="input-field pr-10"
-                          autoComplete="current-password"
                         />
                         <button
                           type="button"
