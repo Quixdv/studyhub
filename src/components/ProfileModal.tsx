@@ -50,7 +50,6 @@ export default function ProfileModal({ onClose }: ProfileModalProps) {
   });
   const [saving, setSaving] = useState(false);
   const [deleting, setDeleting] = useState(false);
-  const [error, setError] = useState("");
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
 
   const userNotes = state.notes.filter(n => n.author_email === user?.email && !n.deleted_at).length;
@@ -76,14 +75,11 @@ export default function ProfileModal({ onClose }: ProfileModalProps) {
 
   const handleSave = async () => {
     setSaving(true);
-    setError("");
 
     const result = await updateProfile(formData);
     if (result.success) {
       setEditing(false);
       playSound("success");
-    } else {
-      setError(result.error || "Uložení selhalo");
     }
     setSaving(false);
   };
@@ -99,8 +95,6 @@ export default function ProfileModal({ onClose }: ProfileModalProps) {
     if (result.success) {
       setShowDeleteConfirm(false);
       onClose();
-    } else {
-      setError(result.error || "Žádost o smazání selhala");
     }
     setDeleting(false);
   };

@@ -8,16 +8,12 @@ import { Input } from "@/components/ui/input";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
 import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
-import { ScrollArea } from "@/components/ui/scroll-area";
-import { Toaster } from "@/components/ui/toaster";
 import { Link } from "react-router-dom";
 import {
   Home,
   Info,
   Search,
   BookOpen,
-  Users,
   Calendar,
   Target,
   Plus,
@@ -26,7 +22,6 @@ import {
   Shield,
   LogOut,
   ChevronDown,
-  Menu,
   X,
   Bell,
   Lightbulb,
@@ -39,11 +34,12 @@ import {
   Palette,
   Hash,
   Sparkles,
+  FileText,
+  Send,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger, SidebarSeparator } from "@/components/ui/sidebar";
-import { Switch } from "@/components/ui/switch";
-import { CLASS_LIST, SUBJECT_NAMES, getSubjectName, getSubjectColor, isAdmin } from "@/lib/utils";
+import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupLabel, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger, SidebarSeparator } from "@/components/ui/sidebar";
+import { CLASS_LIST, SUBJECT_NAMES, getSubjectColor } from "@/lib/utils";
 import HomeView from "@/components/HomeView";
 import InfoView from "@/components/InfoView";
 import GlobalSearchView from "@/components/GlobalSearchView";
@@ -62,6 +58,7 @@ import QuickCaptureExamModal from "@/components/QuickCaptureExamModal";
 import PreferencesModal from "@/components/PreferencesModal";
 import { Toaster as SonnerToaster } from "sonner";
 import { ThemeProvider } from "next-themes";
+import { TooltipProvider } from "@/components/ui/tooltip";
 
 export default function AppShell() {
   const { user, logout } = useAuth();
@@ -94,6 +91,7 @@ export default function AppShell() {
   const [showQuickCaptureSubjectModal, setShowQuickCaptureSubjectModal] = useState(false);
   const [showQuickCaptureExamModal, setShowQuickCaptureExamModal] = useState(false);
   const [showPreferencesModal, setShowPreferencesModal] = useState(false);
+  const [showAdminModal, setShowAdminModal] = useState(false);
   const [mobileChatOpen, setMobileChatOpen] = useState(false);
   const [subjectsDropdownOpen, setSubjectsDropdownOpen] = useState(false);
   const [classesDropdownOpen, setClassesDropdownOpen] = useState(false);
@@ -103,7 +101,7 @@ export default function AppShell() {
   const [autoScrollChat, setAutoScrollChat] = useState(true);
   const [sidebarOpen, setSidebarOpen] = useState(true);
 
-  const chatSidebarRef = useRef<HTMLAsideElement>(null);
+  const chatSidebarRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {

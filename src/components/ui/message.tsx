@@ -10,7 +10,6 @@ interface MessageProps {
   isOwn?: boolean;
   isImpersonated?: boolean;
   avatar?: string;
-  className?: string;
 }
 
 export function Message({
@@ -21,14 +20,7 @@ export function Message({
   isOwn = false,
   isImpersonated = false,
   avatar,
-  className,
 }: MessageProps) {
-  const initials = author
-    .split(" ")
-    .map((n) => n[0])
-    .join("")
-    .toUpperCase()
-    .slice(0, 2);
 
   return (
     <div

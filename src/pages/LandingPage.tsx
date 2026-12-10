@@ -5,8 +5,7 @@ import { Input } from "../components/ui/input";
 import { Card, CardContent } from "../components/ui/card";
 import { Separator } from "../components/ui/separator";
 import { Alert, AlertDescription } from "../components/ui/alert";
-import { BookOpen, MessageSquare, Calendar, ArrowRight, CheckCircle, Users, Zap } from "lucide-react";
-import { cn } from "../lib/utils";
+import { BookOpen, MessageSquare, Calendar, Zap } from "lucide-react";
 
 export default function LandingPage() {
   const { login, register } = useAuth();

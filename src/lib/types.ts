@@ -193,7 +193,7 @@ export interface AuthState {
   isLoading: boolean;
 }
 
-export type ViewType = "home" | "info" | "search" | "subject";
+export type ViewType = "home" | "info" | "search" | "subject" | "suggestions";
 
 export type SubjectTab = "notes" | "exams" | "qa" | "ai" | "inbox";
 

@@ -3,6 +3,7 @@ import type {
   Note,
   Exam,
   QAItem,
+  QAReply,
   ChatMessage,
   ScheduleAlert,
   Suggestion,

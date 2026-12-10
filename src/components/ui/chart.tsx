@@ -211,7 +211,7 @@ const ChartTooltipContent = React.forwardRef<HTMLDivElement, ChartTooltipContent
                 )}
               >
                 {formatter && item?.value !== undefined && item.name ? (
-                  formatter(item.value, item.name, item, index, (item.payload as TooltipPayloadItem[]) || [])
+                  formatter(item.value, item.name, item, index, (item.payload as unknown as TooltipPayloadItem[]) || [])
                 ) : (
                   <>
                     {itemConfig?.icon ? (

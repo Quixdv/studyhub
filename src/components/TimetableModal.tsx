@@ -2,11 +2,11 @@ import { useState, useEffect } from "react";
 import { useApp } from "../context/AppContext";
 import { api } from "../lib/api";
 import { Button } from "./ui/button";
-import { Card, CardContent } from "./ui/card";
+import { Card } from "./ui/card";
 import { Badge } from "./ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select";
 import { ScrollArea } from "./ui/scroll-area";
-import { X, Download, AlertTriangle } from "lucide-react";
+import { X, Download, AlertTriangle, Calendar } from "lucide-react";
 import { getSubjectColor, DAYS_CS, SLOTS, GROUPS, ALERT_KINDS } from "../lib/utils";
 import { cn } from "../lib/utils";
 
@@ -206,6 +206,7 @@ export default function TimetableModal({ onClose }: TimetableModalProps) {
 
                           const teacher = details?.[0] || "";
                           const room = details?.[1] || "";
+                          const subjectCode = displaySubject.code;
 
                           return (
                             <td
@@ -214,17 +215,17 @@ export default function TimetableModal({ onClose }: TimetableModalProps) {
                                 "p-2 border-b border-white/10 border-r border-white/10 relative cursor-pointer hover:bg-primary/5 transition-colors",
                                 isChanged && "bg-primary/5"
                               )}
-                              onClick={() => window.dispatchEvent(new CustomEvent("navigate-to-subject", { detail: { subject: displaySubject } }))}
+                              onClick={() => window.dispatchEvent(new CustomEvent("navigate-to-subject", { detail: { subject: subjectCode } }))}
                             >
                               <Badge
                                 variant="outline"
                                 className={cn(
                                   "w-full text-xs font-mono mb-1",
-                                  getSubjectColor(displaySubject),
+                                  getSubjectColor(subjectCode),
                                   isChanged && "ring-1 ring-primary"
                                 )}
                               >
-                                {displaySubject}
+                                {subjectCode}
                               </Badge>
                               {teacher && <p className="text-[10px] text-gray-400 truncate">{teacher}</p>}
                               {room && <p className="text-[10px] text-gray-500 truncate">🚪 {room}</p>}
