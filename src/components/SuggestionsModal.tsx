@@ -66,7 +66,7 @@ export default function SuggestionsModal({ onClose }: SuggestionsModalProps) {
     }
   };
 
-  const hasVoted = (suggestion: any) => {
+  const hasVoted = (_suggestion: any) => {
     // Would check actual user email
     return false;
   };

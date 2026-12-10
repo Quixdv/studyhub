@@ -1,7 +1,7 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-const Field = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
+const Field = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement> & { "data-invalid"?: boolean }>(
   ({ className, "data-invalid": dataInvalid, ...props }, ref) => {
     return (
       <div

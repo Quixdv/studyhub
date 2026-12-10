@@ -24,11 +24,11 @@ export function Bubble({
   const setOpenValue = isControlled ? onOpenChange : setOpenState;
 
   return (
-    <div className="relative inline-block">
+    <div className={cn("relative inline-block", className)}>
       {trigger && (
         <button
           type="button"
-          onClick={() => setOpenValue(!openValue)}
+          onClick={() => setOpenValue?.(!openValue)}
           className="inline-flex items-center gap-1 px-3 py-1.5 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
         >
           {trigger}

@@ -6,8 +6,8 @@ import { Card, CardContent } from "./ui/card";
 import { Badge } from "./ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select";
 import { ScrollArea } from "./ui/scroll-area";
-import { X, Calendar, Download, AlertTriangle } from "lucide-react";
-import { SUBJECT_NAMES, getSubjectColor, DAYS_CS, SLOTS, GROUPS, ALERT_KINDS } from "../lib/utils";
+import { X, Download, AlertTriangle } from "lucide-react";
+import { getSubjectColor, DAYS_CS, SLOTS, GROUPS, ALERT_KINDS } from "../lib/utils";
 import { cn } from "../lib/utils";
 
 interface TimetableModalProps {

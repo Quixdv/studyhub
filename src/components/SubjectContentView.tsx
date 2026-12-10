@@ -4,7 +4,7 @@ import { api } from "../lib/api";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "./ui/tabs";
 import { Button } from "./ui/button";
 import { Badge } from "./ui/badge";
-import { Card, CardContent, CardTitle } from "./ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Input } from "./ui/input";
 import { Textarea } from "./ui/textarea";
 import { Alert, AlertDescription } from "./ui/alert";
@@ -39,15 +39,11 @@ export default function SubjectContentView() {
     setSubjectTab,
     state,
     addNote,
-    updateNote,
     removeNote,
     addExam,
-    updateExam,
     removeExam,
     addQA,
     updateQA,
-    removeQA,
-    loadAllData,
     playSound,
   } = useApp();
 
@@ -192,7 +188,6 @@ export default function SubjectContentView() {
         subject: activeSubject,
         question: newQAQuestion,
         author_email: "",
-        replies: [],
       });
 
       if (response.ok && response.data) {
@@ -348,7 +343,7 @@ export default function SubjectContentView() {
                 <QACard
                   key={item.id}
                   item={item}
-                  onReply={(id) => { setReplyingTo(id); setReplyContent(""); }}
+                  onReply={(id: string) => { setReplyingTo(id); setReplyContent(""); }}
                   replyingTo={replyingTo}
                   replyContent={replyContent}
                   onReplyChange={setReplyContent}
