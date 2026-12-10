@@ -8,9 +8,9 @@ import { Loader2, Eye, EyeOff } from "lucide-react";
 
 const DEV_BYPASS_AUTH = true;
 
-export default function LoginPage({ onClose, initialTab = "login" }: LoginPageProps) {
+export default function LoginPage({ initialTab = "login" }: { initialTab?: "login" | "register" }) {
   const { login, register } = useAuth();
-  const [activeTab, setActiveTab] = useState<"login" | "register">("login");
+  const [activeTab, setActiveTab] = useState<"login" | "register">(initialTab);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
