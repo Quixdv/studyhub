@@ -221,7 +221,7 @@ export default function LoginPage({ initialTab = "login" }: { initialTab?: "logi
                         disabled={loading}
                         className="input-field mt-1.5 appearance-none"
                       >
-                        {CLASS_LIST.map((c) => (
+                        {CLASS_LIST.map((c: string) => (
                           <option key={c} value={c}>{c}</option>
                         ))}
                       </select>
