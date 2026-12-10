@@ -3,21 +3,14 @@
 import { useState } from "react";
 import { useAuth } from "@/context/AuthContext";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { X, Loader2, Eye, EyeOff } from "lucide-react";
-import { CLASS_LIST } from "@/lib/utils";
-import { cn } from "@/lib/utils";
+import { Loader2, Eye, EyeOff } from "lucide-react";
 
 const DEV_BYPASS_AUTH = true;
 
-export default function SignupPage({ onClose }: { onClose?: () => void } = {}) {
+export default function SignupPage() {
   const { login, register } = useAuth();
-  const [activeTab, setActiveTab] = useState<"login" | "register">("register");
+  const [activeTab, setActiveTab] = useState<string>("register");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
@@ -78,14 +71,6 @@ export default function SignupPage({ onClose }: { onClose?: () => void } = {}) {
     setLoading(false);
   };
 
-  const handleDevBypass = async () => {
-    if (!DEV_BYPASS_AUTH) return;
-    const result = await register("dev@spselit.cz", "dev123456", "Dev User", "T2A");
-    if (result.success) {
-      // Success
-    }
-  };
-
   return (
     <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50 p-4">
       <div className="w-full max-w-md animate-in fade-in zoom-in-95">
@@ -129,7 +114,6 @@ export default function SignupPage({ onClose }: { onClose?: () => void } = {}) {
                           autoComplete="email"
                           disabled={loading}
                           className="input-field pl-7 pr-10"
-                          autoComplete="email"
                         />
                         <span className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs">@spselit.cz</span>
                       </div>
@@ -148,7 +132,6 @@ export default function SignupPage({ onClose }: { onClose?: () => void } = {}) {
                           autoComplete="current-password"
                           disabled={loading}
                           className="input-field pr-10"
-                          autoComplete="current-password"
                         />
                         <button
                           type="button"
@@ -183,7 +166,6 @@ export default function SignupPage({ onClose }: { onClose?: () => void } = {}) {
                           autoComplete="email"
                           disabled={loading}
                           className="input-field pl-7 pr-10"
-                          autoComplete="email"
                         />
                         <span className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs">@spselit.cz</span>
                       </div>
