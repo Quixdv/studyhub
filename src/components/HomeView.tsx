@@ -78,7 +78,7 @@ export default function HomeView() {
             />
             <StatCard
               icon={<Target className="w-5 h-5" />}
-              value={alerts.filter(a => !a.deleted_at).length}
+              value={alerts.length}
               label="Změn rozvrhu"
               trend="Aktualizováno"
             />
