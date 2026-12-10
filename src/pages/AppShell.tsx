@@ -447,7 +447,7 @@ export default function AppShell() {
                       >
                         <Layout className="w-5 h-5" />
                       </SidebarMenuButton>
-                    </SidebarMenuButton>
+                    </SidebarMenuItem>
                   </SidebarMenu>
                 </SidebarGroup>
               </SidebarContent>
@@ -771,13 +771,13 @@ export default function AppShell() {
                         <Send className="w-4 h-4" />
                       </Button>
                     </form>
-                  </aside>
-                </div>
+                  </div>
+                </aside>
               </div>
             </SidebarInset>
-          </TooltipProvider>
-        </SidebarProvider>
-      </div>
+          </div>
+        </TooltipProvider>
+      </SidebarProvider>
     </div>
   );
 }

@@ -530,7 +530,8 @@ export default function UILab() {
                 </Card>
               </div>
             </section>
-          )}
+          </div>
+        )}
 
         {activeTab === "planning" && (
           <section className="space-y-6 animate-slide-up">

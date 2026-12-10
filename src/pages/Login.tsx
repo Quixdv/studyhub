@@ -260,6 +260,7 @@ export default function LoginPage({ onClose, initialTab = "login" }: LoginPagePr
                 </TabsContent>
               </Tabs>
             </div>
+          </div>
         </div>
       </div>
     </div>

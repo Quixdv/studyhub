@@ -253,6 +253,7 @@ export default function SignupPage({ onClose }: { onClose?: () => void } = {}) {
                 </TabsContent>
               </Tabs>
             </div>
+          </div>
         </div>
       </div>
     </div>
