@@ -58,7 +58,6 @@ import QuickCaptureExamModal from "@/components/QuickCaptureExamModal";
 import PreferencesModal from "@/components/PreferencesModal";
 import { Toaster as SonnerToaster } from "sonner";
 import { ThemeProvider } from "next-themes";
-import { TooltipProvider } from "@/components/ui/tooltip";
 
 export default function AppShell() {
   const { user, logout } = useAuth();
