@@ -25,21 +25,21 @@ import {
 import { cn } from "@/lib/utils";
 
 export default function UILab() {
-  const { user } = useAuth();
+  const { user: _user } = useAuth();
   const {
-    currentView,
-    activeClass,
-    activeSubject,
-    activeGroup,
-    subjectTab,
-    setCurrentView,
-    setActiveClass,
-    setActiveSubject,
-    setActiveGroup,
-    setSubjectTab,
-    loadAllData,
-    focusMode,
-    toggleFocusMode,
+    currentView: _currentView,
+    activeClass: _activeClass,
+    activeSubject: _activeSubject,
+    activeGroup: _activeGroup,
+    subjectTab: _subjectTab,
+    setCurrentView: _setCurrentView,
+    setActiveClass: _setActiveClass,
+    setActiveSubject: _setActiveSubject,
+    setActiveGroup: _setActiveGroup,
+    setSubjectTab: _setSubjectTab,
+    loadAllData: _loadAllData,
+    focusMode: _focusMode,
+    toggleFocusMode: _toggleFocusMode,
   } = useApp();
 
   const [activeTab, setActiveTab] = useState("media");
