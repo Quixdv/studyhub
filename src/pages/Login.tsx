@@ -71,14 +71,6 @@ export default function LoginPage({ initialTab = "login" }: { initialTab?: "logi
     setLoading(false);
   };
 
-  const handleDevBypass = async () => {
-    if (!DEV_BYPASS_AUTH) return;
-    const result = await register("dev@spselit.cz", "dev123456", "Dev User", "T2A");
-    if (result.success) {
-      // Success
-    }
-  };
-
   return (
     <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50 p-4 animate-in fade-in">
       <div className="w-full max-w-md animate-in fade-in zoom-in-95">
