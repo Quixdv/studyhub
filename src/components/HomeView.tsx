@@ -2,13 +2,10 @@ import { useApp } from "../context/AppContext";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Button } from "./ui/button";
 import { Badge } from "./ui/badge";
-import { ScrollArea } from "./ui/scroll-area";
-import { Separator } from "./ui/separator";
 import { Alert, AlertDescription } from "./ui/alert";
-import { formatDate, formatRelativeTime, getSubjectName, getSubjectColor, CLASS_LIST } from "../lib/utils";
+import { formatDate, formatRelativeTime, getSubjectName, getSubjectColor } from "../lib/utils";
 import {
   Calendar,
-  Clock,
   AlertCircle,
   BookOpen,
   Plus,
@@ -26,9 +23,7 @@ export default function HomeView() {
     state,
     activeClass,
     activeGroup,
-    loadAllData,
-    addAlert,
-    playSound,
+    quickCaptureItems,
   } = useApp();
 
   const { notes, exams, alerts, timetable } = state;
