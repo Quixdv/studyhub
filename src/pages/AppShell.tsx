@@ -38,53 +38,11 @@ import {
   Layout,
   Palette,
   Hash,
-  Zap as ZapIcon,
-  MessageSquare as MessageSquareIcon,
-  Layout as LayoutIcon,
-  Palette,
-  Hash,
   Sparkles,
-  Shield,
-  Moon,
-  Sun,
-  Monitor,
-  Layout,
-  Palette,
-  Hash,
-  Sparkles as SparklesIcon,
-  Shield as ShieldIcon,
-  Moon as MoonIcon,
-  Sun as SunIcon,
-  Monitor as MonitorIcon,
-  Layout as LayoutIcon2,
-  Palette as PaletteIcon,
-  Hash as HashIcon,
-  Sparkles as SparklesIcon2,
-  Shield as ShieldIcon2,
-  Moon as MoonIcon2,
-  Sun as SunIcon2,
-  Monitor as MonitorIcon2,
-  Layout as LayoutIcon3,
-  Palette as PaletteIcon2,
-  Hash as HashIcon2,
-  Sparkles as SparklesIcon3,
-  Shield as ShieldIcon3,
-  Moon as MoonIcon3,
-  Sun as SunIcon3,
-  Monitor as MonitorIcon3,
-  Layout as LayoutIcon4,
-  Palette as PaletteIcon3,
-  Hash as HashIcon3,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger, SidebarSeparator, SidebarContent } from "@/components/ui/sidebar";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
+import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger, SidebarSeparator } from "@/components/ui/sidebar";
 import { Switch } from "@/components/ui/switch";
-import { useAuth } from "@/context/AuthContext";
-import { useApp } from "@/context/AppContext";
-import { cn } from "@/lib/utils";
 import { CLASS_LIST, SUBJECT_NAMES, getSubjectName, getSubjectColor, isAdmin } from "@/lib/utils";
 import HomeView from "@/components/HomeView";
 import InfoView from "@/components/InfoView";
@@ -103,11 +61,8 @@ import SuggestionsModal from "@/components/SuggestionsModal";
 import QuickCaptureSubjectModal from "@/components/QuickCaptureSubjectModal";
 import QuickCaptureExamModal from "@/components/QuickCaptureExamModal";
 import PreferencesModal from "@/components/PreferencesModal";
-import { Toaster } from "@/components/ui/toaster";
 import { Toaster as SonnerToaster } from "sonner";
 import { ThemeProvider } from "next-themes";
-import { cn } from "@/lib/utils";
-import { CLASS_LIST, SUBJECT_NAMES, getSubjectName, getSubjectColor, isAdmin } from "@/lib/utils";
 
 export default function AppShell() {
   const { user, logout } = useAuth();

@@ -5,13 +5,12 @@ import { Button } from "./ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Badge } from "./ui/badge";
 import { Input } from "./ui/input";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "./ui/tabs";
 import { ScrollArea } from "./ui/scroll-area";
-import { Separator } from "./ui/separator";
 import { Alert, AlertDescription } from "./ui/alert";
-import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
-import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator } from "./ui/dropdown-menu";
-import { formatDate, formatRelativeTime, isAdmin, CLASS_LIST, SUBJECT_NAMES, getSubjectName, ALERT_KINDS } from "../lib/utils";
+import { Avatar, AvatarFallback } from "./ui/avatar";
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "./ui/dropdown-menu";
+import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "./ui/select";
+import { formatDate, formatRelativeTime, CLASS_LIST, ALERT_KINDS } from "../lib/utils";
 import {
   X,
   Users,
@@ -22,17 +21,18 @@ import {
   Settings,
   Shield,
   Trash2,
-  Edit,
-  Mail,
-  Search,
   MoreHorizontal,
   CheckCircle,
   XCircle,
   Loader2,
   Send,
   Crown,
+  FileText,
+  Clock,
+  HelpCircle,
+  MessageSquare,
+  Lightbulb,
 } from "lucide-react";
-import { cn } from "../lib/utils";
 
 interface AdminModalProps {
   onClose: () => void;
@@ -59,13 +59,12 @@ const SOUNDS = [
 ];
 
 export default function AdminModal({ onClose }: AdminModalProps) {
-  const { state, playSound, addAlert } = useApp();
+  const { playSound, addAlert } = useApp();
   const [activeTab, setActiveTab] = useState<AdminTab>("users");
   const [users, setUsers] = useState<any[]>([]);
   const [reports, setReports] = useState<any[]>([]);
   const [alerts, setAlerts] = useState<any[]>([]);
   const [stats, setStats] = useState<any>(null);
-  const [loading, setLoading] = useState(false);
   const [newAlert, setNewAlert] = useState({
     class_code: "",
     day: "Po",
@@ -190,7 +189,7 @@ export default function AdminModal({ onClose }: AdminModalProps) {
           </nav>
 
           <div className="flex-1 overflow-y-auto p-4">
-            {activeTab === "users" && <UsersPanel users={users} onDelete={handleDeleteUser} loading={loading} />}
+            {activeTab === "users" && <UsersPanel users={users} onDelete={handleDeleteUser} />}
             {activeTab === "reports" && <ReportsPanel reports={reports} onResolve={handleResolveReport} />}
             {activeTab === "alerts" && <AlertsPanel alerts={alerts} onDelete={handleDeleteAlert} onCreate={handleCreateAlert} newAlert={newAlert} setNewAlert={setNewAlert} />}
             {activeTab === "soundboard" && <SoundboardPanel onPlay={playSoundboardSound} playing={soundboardPlaying} onBroadcast={broadcastMessage} />}
@@ -203,7 +202,7 @@ export default function AdminModal({ onClose }: AdminModalProps) {
   );
 }
 
-function UsersPanel({ users, onDelete, loading }: any) {
+function UsersPanel({ users, onDelete }: any) {
   return (
     <Card>
       <CardHeader>
@@ -332,7 +331,7 @@ function AlertsPanel({ alerts, onDelete, onCreate, newAlert, setNewAlert }: any)
         </CardHeader>
         <CardContent>
           <form onSubmit={onCreate} className="grid sm:grid-cols-4 gap-3">
-            <Select value={newAlert.class_code} onValueChange={v => setNewAlert({ ...newAlert, class_code: v })} placeholder="Třída">
+            <Select value={newAlert.class_code} onValueChange={v => setNewAlert({ ...newAlert, class_code: v })}>
               <SelectTrigger><SelectValue placeholder="Třída" /></SelectTrigger>
               <SelectContent>
                 {CLASS_LIST.map(c => <SelectItem key={c} value={c}>{c}</SelectItem>)}
@@ -344,10 +343,10 @@ function AlertsPanel({ alerts, onDelete, onCreate, newAlert, setNewAlert }: any)
                 {["Po", "Út", "St", "Čt", "Pá"].map(d => <SelectItem key={d} value={d}>{d}</SelectItem>)}
               </SelectContent>
             </Select>
-            <Select value={newAlert.slot} onValueChange={v => setNewAlert({ ...newAlert, slot: v })}>
+            <Select value={String(newAlert.slot)} onValueChange={v => setNewAlert({ ...newAlert, slot: Number(v) })}>
               <SelectTrigger><SelectValue placeholder="Hodina" /></SelectTrigger>
               <SelectContent>
-                {Array.from({ length: 9 }, (_, i) => <SelectItem key={i} value={i}>{i + 1}. hodina</SelectItem>)}
+                {Array.from({ length: 9 }, (_, i) => <SelectItem key={i} value={String(i)}>{i + 1}. hodina</SelectItem>)}
               </SelectContent>
             </Select>
             <Select value={newAlert.kind} onValueChange={v => setNewAlert({ ...newAlert, kind: v })}>
