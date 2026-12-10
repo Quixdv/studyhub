@@ -1,8 +1,6 @@
 import { useApp } from "../context/AppContext";
-import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Button } from "./ui/button";
 import { Badge } from "./ui/badge";
-import { Alert, AlertDescription } from "./ui/alert";
 import { formatDate, formatRelativeTime, getSubjectName, getSubjectColor } from "../lib/utils";
 import {
   Calendar,
@@ -130,9 +128,6 @@ export default function HomeView() {
             title="Právě teď / Příští hodina"
             lesson={currentLesson}
             nextLesson={nextLesson}
-            timetable={timetable}
-            activeClass={activeClass}
-            activeGroup={activeGroup}
           />
           <ExamCard
             exams={upcomingExams}
@@ -270,7 +265,7 @@ function AlertCard({ alert }: { alert: any }) {
   );
 }
 
-function LessonCard({ title, lesson, nextLesson, timetable, activeClass, activeGroup }: any) {
+function LessonCard({ title, lesson, nextLesson }: { title: string; lesson: any; nextLesson: any }) {
   if (!lesson && !nextLesson) {
     return (
       <div className="bg-white/5 rounded-xl p-4 border border-white/10">
@@ -336,9 +331,9 @@ function ExamCard({ exams, title }: { exams: any[]; title: string }) {
   );
 }
 
-function QuickCaptureItemCard({ item }: { item: any }) {
-  const typeLabels = { note: "Poznámka", exam: "Test", task: "Úkol" };
-  const typeIcons = { note: <BookOpen className="w-3 h-3" />, exam: <Calendar className="w-3 h-3" />, task: <Target className="w-3 h-3" /> };
+function QuickCaptureItemCard({ item }: { item: { type: "note" | "exam" | "task"; content: string; created_at: string; subject?: string } }) {
+  const typeLabels: Record<string, string> = { note: "Poznámka", exam: "Test", task: "Úkol" };
+  const typeIcons: Record<string, React.ReactNode> = { note: <BookOpen className="w-3 h-3" />, exam: <Calendar className="w-3 h-3" />, task: <Target className="w-3 h-3" /> };
 
   return (
     <div className="flex items-center gap-3 p-3 bg-white/5 rounded-lg border border-white/10">

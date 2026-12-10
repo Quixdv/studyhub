@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 import { Button } from "./ui/button";
-import { X, Download, Maximize2, Minimize2 } from "lucide-react";
-import { cn } from "../lib/utils";
+import { X, Download, Maximize2 } from "lucide-react";
 
 interface ImageLightboxProps {
   src: string;
