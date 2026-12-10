@@ -33,7 +33,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupLabel, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger, SidebarSeparator } from "@/components/ui/sidebar";
-import { CLASS_LIST, SUBJECT_NAMES, getSubjectColor, isAdmin } from "@/lib/utils";
+import { CLASS_LIST, SUBJECT_NAMES, getSubjectColor } from "@/lib/utils";
 import HomeView from "@/components/HomeView";
 import InfoView from "@/components/InfoView";
 import GlobalSearchView from "@/components/GlobalSearchView";
