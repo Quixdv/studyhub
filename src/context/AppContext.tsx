@@ -7,8 +7,6 @@ import type {
   ChatMessage,
   ScheduleAlert,
   Suggestion,
-  User,
-  TimetableData,
   ViewType,
   SubjectTab,
   QuickCaptureItem,
