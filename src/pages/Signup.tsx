@@ -185,7 +185,6 @@ export default function SignupPage() {
                           minLength={8}
                           disabled={loading}
                           className="input-field pr-10"
-                          autoComplete="new-password"
                         />
                         <button
                           type="button"
@@ -210,7 +209,6 @@ export default function SignupPage() {
                         autoComplete="name"
                         disabled={loading}
                         className="input-field mt-1.5"
-                        autoComplete="name"
                       />
                     </div>
 
