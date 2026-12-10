@@ -702,18 +702,18 @@ export default function AppShell() {
       </SidebarProvider>
 
       {/* Modals */}
-      <ProfileModal open={showProfileModal} onClose={() => setShowProfileModal(false)} />
-      <TimetableModal open={showTimetableModal} onClose={() => setShowTimetableModal(false)} />
-      <SettingsModal open={showSettingsModal} onClose={() => setShowSettingsModal(false)} />
-      <DonateModal open={showDonateModal} onClose={() => setShowDonateModal(false)} />
-      <ChangelogModal open={showChangelogModal} onClose={() => setShowChangelogModal(false)} />
-      <ImageLightbox image={lightboxImage} onClose={() => setLightboxImage(null)} />
-      <PrivacyModal open={showPrivacyModal} onClose={() => setShowPrivacyModal(false)} />
-      <TermsModal open={showTermsModal} onClose={() => setShowTermsModal(false)} />
-      <SuggestionsModal open={showSuggestionsModal} onClose={() => setShowSuggestionsModal(false)} />
-      <QuickCaptureSubjectModal open={showQuickCaptureSubjectModal} onClose={() => setShowQuickCaptureSubjectModal(false)} />
-      <QuickCaptureExamModal open={showQuickCaptureExamModal} onClose={() => setShowQuickCaptureExamModal(false)} />
-      <PreferencesModal open={showPreferencesModal} onClose={() => setShowPreferencesModal(false)} />
+      <ProfileModal onClose={() => setShowProfileModal(false)} />
+      <TimetableModal onClose={() => setShowTimetableModal(false)} />
+      <SettingsModal onClose={() => setShowSettingsModal(false)} />
+      <DonateModal onClose={() => setShowDonateModal(false)} />
+      <ChangelogModal onClose={() => setShowChangelogModal(false)} />
+      {lightboxImage && <ImageLightbox src={lightboxImage} onClose={() => setLightboxImage(null)} />}
+      <PrivacyModal onClose={() => setShowPrivacyModal(false)} />
+      <TermsModal onClose={() => setShowTermsModal(false)} />
+      <SuggestionsModal onClose={() => setShowSuggestionsModal(false)} />
+      <QuickCaptureSubjectModal onClose={() => setShowQuickCaptureSubjectModal(false)} />
+      <QuickCaptureExamModal onClose={() => setShowQuickCaptureExamModal(false)} />
+      <PreferencesModal onClose={() => setShowPreferencesModal(false)} />
 
     </ThemeProvider>
     </div>
