@@ -96,7 +96,6 @@ export default function AppShell() {
         setShowQuickCaptureSubjectModal(true);
       }
       if (e.key === "Escape") {
-        setShowAuthModal(false);
         setShowProfileModal(false);
         setShowTimetableModal(false);
         setShowSettingsModal(false);
@@ -108,7 +107,6 @@ export default function AppShell() {
         setShowQuickCaptureSubjectModal(false);
         setShowQuickCaptureExamModal(false);
         setShowPreferencesModal(false);
-        setShowAdminModal(false);
         setLightboxImage(null);
         setMobileChatOpen(false);
       }
@@ -120,7 +118,6 @@ export default function AppShell() {
 
   const handleLogout = async () => {
     await logout();
-    setShowAuthModal(false);
   };
 
   const currentUserInitials = user?.display_name ? user.display_name.split(" ").map(n => n[0]).join("").toUpperCase().slice(0, 2) : "?";
@@ -416,16 +413,10 @@ export default function AppShell() {
                       </DropdownMenuItem>
                       <DropdownMenuSeparator />
                       <DropdownMenuItem asChild>
-                        <Link to="/ui-lab" className="flex items-center gap-2 w-full" onClick={() => setShowAuthModal(false)}>
+                        <Link to="/ui-lab" className="flex items-center gap-2 w-full">
                           <Layout className="w-4 h-4" /> UI Lab
                         </Link>
                       </DropdownMenuItem>
-                      <DropdownMenuSeparator />
-                      {isAdmin(user?.email || "") && (
-                        <DropdownMenuItem onClick={() => setShowAdminModal(true)} className="text-primary">
-                          <Shield className="w-4 h-4 mr-2" /> Administrace
-                        </DropdownMenuItem>
-                      )}
                       <DropdownMenuSeparator />
                       <DropdownMenuItem onClick={handleLogout} className="text-red-400">
                         <LogOut className="w-4 h-4 mr-2" /> Odhlásit se
@@ -633,16 +624,10 @@ export default function AppShell() {
                             </DropdownMenuItem>
                             <DropdownMenuSeparator />
                             <DropdownMenuItem asChild>
-                              <Link to="/ui-lab" className="flex items-center gap-2 w-full" onClick={() => setShowAuthModal(false)}>
+                              <Link to="/ui-lab" className="flex items-center gap-2 w-full">
                                 <Layout className="w-4 h-4" /> UI Lab
                               </Link>
                             </DropdownMenuItem>
-                            <DropdownMenuSeparator />
-                            {isAdmin(user?.email || "") && (
-                              <DropdownMenuItem onClick={() => setShowAdminModal(true)} className="text-primary">
-                                <Shield className="w-4 h-4 mr-2" /> Administrace
-                              </DropdownMenuItem>
-                            )}
                             <DropdownMenuSeparator />
                             <DropdownMenuItem onClick={handleLogout} className="text-red-400">
                               <LogOut className="w-4 h-4 mr-2" /> Odhlásit se
