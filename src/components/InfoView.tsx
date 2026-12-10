@@ -1,8 +1,5 @@
 import { Card, CardContent } from "./ui/card";
-import { Button } from "./ui/button";
-import { Badge } from "./ui/badge";
-import { Separator } from "./ui/separator";
-import { BookOpen, MessageSquare, Calendar, Users, Zap, Shield, ArrowRight } from "lucide-react";
+import { BookOpen, MessageSquare, Calendar, Users, Zap, Shield } from "lucide-react";
 
 export default function InfoView() {
   return (
@@ -88,7 +85,7 @@ function InfoCard({ icon, title, description, features }: { icon: React.ReactNod
   );
 }
 
-function StepItem({ number, title, description }: { number: number; title: string; description: string }) {
+function StepItem({ number, title, description }: { number: string; title: string; description: string }) {
   return (
     <div className="flex items-start gap-4 p-4 bg-white/5 rounded-xl border border-white/10">
       <div className="w-8 h-8 rounded-xl bg-primary/20 flex items-center justify-center text-primary font-bold flex-shrink-0">
