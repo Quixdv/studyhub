@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import { Button } from "./ui/button";
-import { RadioGroup, RadioGroupItem } from "./ui/radio-group";
 import { X, Monitor, Sun, Moon, Palette, Hash, Layout, Save } from "lucide-react";
 import { cn } from "../lib/utils";
 

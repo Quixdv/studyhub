@@ -50,6 +50,7 @@ export default function ProfileModal({ onClose }: ProfileModalProps) {
   });
   const [saving, setSaving] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [error, setError] = useState("");
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
 
   const userNotes = state.notes.filter(n => n.author_email === user?.email && !n.deleted_at).length;
@@ -58,7 +59,6 @@ export default function ProfileModal({ onClose }: ProfileModalProps) {
   const userLikes = state.notes.filter(n => n.likes_count && n.likes_count > 0).length;
 
   const earnedBadges = ACHIEVEMENTS.filter(a => checkBadge(a.id));
-  const lockedBadges = ACHIEVEMENTS.filter(a => !checkBadge(a.id));
 
   function checkBadge(id: string): boolean {
     switch (id) {

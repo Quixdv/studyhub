@@ -1,7 +1,11 @@
 import * as React from "react";
 import { cn } from "../../lib/utils";
 
-const Alert = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
+interface AlertProps extends React.HTMLAttributes<HTMLDivElement> {
+  variant?: "default" | "destructive" | "success" | "warning";
+}
+
+const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
   ({ className, variant = "default", ...props }, ref) => (
     <div
       ref={ref}
