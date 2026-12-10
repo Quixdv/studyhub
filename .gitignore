@@ -29,3 +29,9 @@ dist-ssr
 /playwright/.cache/
 .last-run.json
 .dyad/
+node_modules/
+dist/
+.wrangler/
+.env*
+*.db
+*.sqlite*
