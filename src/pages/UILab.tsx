@@ -45,6 +45,7 @@ import { MiniCalendar, MiniCalendarNavigation, MiniCalendarDays, MiniCalendarDay
 import { AIConversation, AIMessageData, AISourceData } from "@/components/kibo-ui/ai/AIConversation";
 import { AIInput } from "@/components/kibo-ui/ai/AIInput";
 import { AIBranch } from "@/components/kibo-ui/ai/AIBranch";
+import { AIContextPanel } from "@/components/AIContextPanel";
 
 // QRCode component
 import { QRCode } from "@/components/kibo-ui/qr-code";
