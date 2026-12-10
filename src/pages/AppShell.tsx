@@ -19,7 +19,6 @@ import {
   Plus,
   User,
   Settings,
-  Shield,
   LogOut,
   ChevronDown,
   Lightbulb,
