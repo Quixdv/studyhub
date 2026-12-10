@@ -40,7 +40,6 @@ export default function UILab() {
     loadAllData,
     focusMode,
     toggleFocusMode,
-    quickCaptureItems,
   } = useApp();
 
   const [activeTab, setActiveTab] = useState("media");
@@ -49,10 +48,6 @@ export default function UILab() {
     { id: "1", author: "Jan Novák", content: "Kdoví, kdy je test z fyziky?", time: "10:30", isOwn: false },
     { id: "2", author: "Ty", content: "Je v pátek 15. února.", time: "10:31", isOwn: true },
   ]);
-
-  const currentUserInitials = user?.display_name 
-    ? user.display_name.split(" ").map(n => n[0]).join("").toUpperCase().slice(0, 2) 
-    : "?";
 
   const handleSendChat = () => {
     if (chatInput.trim()) {
