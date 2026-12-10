@@ -1,5 +1,5 @@
 import { Button } from "./ui/button";
-import { Card, CardContent } from "./ui/card";
+import { Card } from "./ui/card";
 import { X } from "lucide-react";
 
 interface PrivacyModalProps {
