@@ -29,16 +29,13 @@ import {
   MessageSquare,
   Moon,
   Sun,
-  Monitor,
   Layout,
-  Palette,
-  Hash,
   Sparkles,
   FileText,
   Send,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupLabel, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger, SidebarSeparator } from "@/components/ui/sidebar";
+import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupLabel, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { CLASS_LIST, SUBJECT_NAMES, getSubjectColor } from "@/lib/utils";
 import HomeView from "@/components/HomeView";
 import InfoView from "@/components/InfoView";
@@ -56,7 +53,6 @@ import SuggestionsModal from "@/components/SuggestionsModal";
 import QuickCaptureSubjectModal from "@/components/QuickCaptureSubjectModal";
 import QuickCaptureExamModal from "@/components/QuickCaptureExamModal";
 import PreferencesModal from "@/components/PreferencesModal";
-import { Toaster as SonnerToaster } from "sonner";
 import { ThemeProvider } from "next-themes";
 
 export default function AppShell() {
@@ -65,17 +61,11 @@ export default function AppShell() {
     currentView,
     activeClass,
     activeSubject,
-    activeGroup,
-    subjectTab,
     setCurrentView,
     setActiveClass,
     setActiveSubject,
-    setActiveGroup,
-    setSubjectTab,
-    loadAllData,
     focusMode,
     toggleFocusMode,
-    quickCaptureItems,
   } = useApp();
 
   const [showAuthModal, setShowAuthModal] = useState(false);
