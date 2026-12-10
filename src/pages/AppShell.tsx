@@ -227,7 +227,7 @@ export default function AppShell() {
                     <h3 className="font-bold text-sm truncate">StudyHub</h3>
                     <p className="text-xs text-muted-foreground">UI Lab</p>
                   </div>
-                </SidebarHeader>
+                </div>
               </SidebarHeader>
 
               <SidebarContent>
@@ -447,7 +447,7 @@ export default function AppShell() {
                       >
                         <Layout className="w-5 h-5" />
                       </SidebarMenuButton>
-                    </SidebarMenuItem>
+                    </SidebarMenuButton>
                   </SidebarMenu>
                 </SidebarGroup>
               </SidebarContent>
@@ -482,31 +482,26 @@ export default function AppShell() {
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end" className="w-56">
                       <DropdownMenuItem onClick={() => setShowProfileModal(true)}>
-                        <User className="w-4 h-4 mr-2" />
-                        Profil
+                        <User className="w-4 h-4 mr-2" /> Profil
                       </DropdownMenuItem>
                       <DropdownMenuItem onClick={() => setShowPreferencesModal(true)}>
-                        <Settings className="w-4 h-4 mr-2" />
-                        Vzhled a nastavení
+                        <Settings className="w-4 h-4 mr-2" /> Vzhled a nastavení
                       </DropdownMenuItem>
                       <DropdownMenuSeparator />
                       <DropdownMenuItem asChild>
                         <Link to="/ui-lab" className="flex items-center gap-2 w-full" onClick={() => setShowAuthModal(false)}>
-                          <Layout className="w-4 h-4" />
-                          UI Lab
+                          <Layout className="w-4 h-4" /> UI Lab
                         </Link>
                       </DropdownMenuItem>
                       <DropdownMenuSeparator />
                       {isAdmin(user?.email || "") && (
                         <DropdownMenuItem onClick={() => setShowAdminModal(true)} className="text-primary">
-                          <Shield className="w-4 h-4 mr-2" />
-                          Administrace
+                          <Shield className="w-4 h-4 mr-2" /> Administrace
                         </DropdownMenuItem>
                       )}
                       <DropdownMenuSeparator />
                       <DropdownMenuItem onClick={handleLogout} className="text-red-400">
-                        <LogOut className="w-4 h-4 mr-2" />
-                        Odhlásit se
+                        <LogOut className="w-4 h-4 mr-2" /> Odhlásit se
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
@@ -704,31 +699,26 @@ export default function AppShell() {
                           </DropdownMenuTrigger>
                           <DropdownMenuContent align="end" className="w-56">
                             <DropdownMenuItem onClick={() => setShowProfileModal(true)}>
-                              <User className="w-4 h-4 mr-2" />
-                              Profil
+                              <User className="w-4 h-4 mr-2" /> Profil
                             </DropdownMenuItem>
                             <DropdownMenuItem onClick={() => setShowPreferencesModal(true)}>
-                              <Settings className="w-4 h-4 mr-2" />
-                              Vzhled a nastavení
+                              <Settings className="w-4 h-4 mr-2" /> Vzhled a nastavení
                             </DropdownMenuItem>
                             <DropdownMenuSeparator />
                             <DropdownMenuItem asChild>
                               <Link to="/ui-lab" className="flex items-center gap-2 w-full" onClick={() => setShowAuthModal(false)}>
-                                <Layout className="w-4 h-4" />
-                                UI Lab
+                                <Layout className="w-4 h-4" /> UI Lab
                               </Link>
                             </DropdownMenuItem>
                             <DropdownMenuSeparator />
                             {isAdmin(user?.email || "") && (
                               <DropdownMenuItem onClick={() => setShowAdminModal(true)} className="text-primary">
-                                <Shield className="w-4 h-4 mr-2" />
-                                Administrace
+                                <Shield className="w-4 h-4 mr-2" /> Administrace
                               </DropdownMenuItem>
                             )}
                             <DropdownMenuSeparator />
                             <DropdownMenuItem onClick={handleLogout} className="text-red-400">
-                              <LogOut className="w-4 h-4 mr-2" />
-                              Odhlásit se
+                              <LogOut className="w-4 h-4 mr-2" /> Odhlásit se
                             </DropdownMenuItem>
                           </DropdownMenuContent>
                         </DropdownMenu>
@@ -747,41 +737,42 @@ export default function AppShell() {
                 </main>
 
                 <aside
-                                  id="globalChatSidebar"
-                                  ref={chatSidebarRef}
-                                  className={cn(
-                                    "fixed inset-y-0 right-0 z-40 w-80 bg-studyhub-card border-l border-white/10 flex flex-col transform transition-transform duration-200 lg:translate-x-0 lg:static lg:h-screen lg:sticky lg:top-0 shrink-0",
-                                    mobileChatOpen ? "translate-x-0" : "lg:translate-x-0 lg:translate-x-full"
-                                  )}
-                                >
-                                  <div className="flex flex-col h-full">
-                                    <div className="p-4 border-b border-white/10 flex items-center justify-between bg-studyhub-card/60">
-                                      <div className="flex items-center gap-2.5">
-                                        <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-                                        <div>
-                                          <h3 className="font-bold text-xs uppercase tracking-wider">
-                                            💬 Chat {activeClass}
-                                          </h3>
-                                          <p className="text-[10px] text-gray-400">Nový chat systém</p>
-                                        </div>
-                                      </div>
-                                    </div>
-                                    <div className="flex-1 overflow-y-auto p-3.5 space-y-3">
-                                      <p className="text-xs text-gray-500 text-center my-auto">Nový chat systém - v plánu</p>
-                                    </div>
-                                    <form className="p-3 border-t border-white/10 bg-studyhub-card/70 flex gap-2">
-                                      <input
-                                        id="globalChatInput"
-                                        type="text"
-                                        placeholder="Napiš zprávu..."
-                                        className="flex-1 input-field"
-                                        maxLength={350}
-                                      />
-                                      <Button type="submit" size="sm" className="shrink-0">
-                                        <Send className="w-4 h-4" />
-                                      </Button>
-                                    </form>
-                                  </aside>
+                  id="globalChatSidebar"
+                  ref={chatSidebarRef}
+                  className={cn(
+                    "fixed inset-y-0 right-0 z-40 w-80 bg-studyhub-card border-l border-white/10 flex flex-col transform transition-transform duration-200 lg:translate-x-0 lg:static lg:h-screen lg:sticky lg:top-0 shrink-0",
+                    mobileChatOpen ? "translate-x-0" : "lg:translate-x-0 lg:translate-x-full"
+                  )}
+                >
+                  <div className="flex flex-col h-full">
+                    <div className="p-4 border-b border-white/10 flex items-center justify-between bg-studyhub-card/60">
+                      <div className="flex items-center gap-2.5">
+                        <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
+                        <div>
+                          <h3 className="font-bold text-xs uppercase tracking-wider">
+                            💬 Chat {activeClass}
+                          </h3>
+                          <p className="text-[10px] text-gray-400">Nový chat systém</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="flex-1 overflow-y-auto p-3.5 space-y-3">
+                      <p className="text-xs text-gray-500 text-center my-auto">Nový chat systém - v plánu</p>
+                    </div>
+                    <form className="p-3 border-t border-white/10 bg-studyhub-card/70 flex gap-2">
+                      <input
+                        id="globalChatInput"
+                        type="text"
+                        placeholder="Napiš zprávu..."
+                        className="flex-1 input-field"
+                        maxLength={350}
+                      />
+                      <Button type="submit" size="sm" className="shrink-0">
+                        <Send className="w-4 h-4" />
+                      </Button>
+                    </form>
+                  </aside>
+                </div>
               </div>
             </SidebarInset>
           </TooltipProvider>

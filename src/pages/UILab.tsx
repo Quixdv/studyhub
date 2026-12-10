@@ -10,10 +10,10 @@ import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { 
-  BookOpen, 
-  Image, 
-  Video, 
+import {
+  BookOpen,
+  Image,
+  Video,
   Code,
   ChevronLeft,
   Sparkles,
@@ -87,7 +87,7 @@ const mockAIConversation: AIMessageData[] = [
       { id: "1", title: "Matematika - Derivace", type: "note", excerpt: "Derivace funkce f(x) = x² je f'(x) = 2x.", subject: "MAT" },
     ],
     suggestions: ["Generovat příklady na derivace", "Vysvětlit derivaci složených funkcí", "Vytvořit test z derivací"],
-  }
+  },
 ];
 
 const mockAIBranches = [
@@ -110,7 +110,7 @@ console.log(derivace(3)); // 6
 const mockSnippetCode = `// Quick sort implementation
 function quickSort(arr) {
   if (arr.length <= 1) return arr;
-  
+
   const pivot = arr[arr.length - 1];
   const left = [];
   const right = [];
@@ -118,7 +118,7 @@ function quickSort(arr) {
     if (arr[i] < pivot) left.push(arr[i]);
     else right.push(arr[i]);
   }
-  
+
   return [...quickSort(left), pivot, ...quickSort(right)];
 }
 `;

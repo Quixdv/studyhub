@@ -12,7 +12,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { X, Loader2, Eye, EyeOff } from "lucide-react";
 import { CLASS_LIST } from "@/lib/utils";
 import { cn } from "@/lib/utils";
-import { cn } from "@/lib/utils";
 
 interface LoginPageProps {
   onClose?: () => void;
@@ -97,7 +96,7 @@ export default function LoginPage({ onClose, initialTab = "login" }: LoginPagePr
       <div className="w-full max-w-md animate-in fade-in zoom-in-95">
         <div className="relative bg-studyhub-card/95 backdrop-blur-xl border border-white/10 rounded-2xl overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-br from-red-500/10 via-transparent to-red-600/10" />
-          
+
           <div className="relative p-6 sm:p-8">
             <div className="flex items-center justify-between mb-6">
               <div className="flex items-center gap-2">
@@ -106,7 +105,7 @@ export default function LoginPage({ onClose, initialTab = "login" }: LoginPagePr
                 </div>
                 <span className="font-bold text-xl">StudyHub</span>
               </div>
-              
+
               <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full mb-6">
                 <TabsList className="grid grid-cols-2 bg-muted/50 rounded-xl p-1">
                   <TabsTrigger value="login" onClick={() => setError("")}>
@@ -170,8 +169,7 @@ export default function LoginPage({ onClose, initialTab = "login" }: LoginPagePr
                     </div>
 
                     <Button type="submit" className="w-full py-3" loading={loading}>
-                      <Loader2 className="w-4 h-4 mr-2" />
-                      Přihlásit se
+                      <Loader2 className="w-4 h-4 mr-2" /> Přihlásit se
                     </Button>
                   </form>
                 </TabsContent>
@@ -256,8 +254,7 @@ export default function LoginPage({ onClose, initialTab = "login" }: LoginPagePr
                     </div>
 
                     <Button type="submit" className="w-full py-3" loading={loading}>
-                      <Loader2 className="w-4 h-4 mr-2" />
-                      Založ účet
+                      <Loader2 className="w-4 h-4 mr-2" /> Založ účet
                     </Button>
                   </form>
                 </TabsContent>
