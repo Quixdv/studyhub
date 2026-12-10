@@ -65,6 +65,7 @@ export default function AppShell() {
     toggleFocusMode,
   } = useApp();
 
+  const [showAuthModal, setShowAuthModal] = useState(false);
   const [showProfileModal, setShowProfileModal] = useState(false);
   const [showTimetableModal, setShowTimetableModal] = useState(false);
   const [showSettingsModal, setShowSettingsModal] = useState(false);
@@ -76,11 +77,13 @@ export default function AppShell() {
   const [showQuickCaptureSubjectModal, setShowQuickCaptureSubjectModal] = useState(false);
   const [showQuickCaptureExamModal, setShowQuickCaptureExamModal] = useState(false);
   const [showPreferencesModal, setShowPreferencesModal] = useState(false);
+  const [showAdminModal, setShowAdminModal] = useState(false);
   const [mobileChatOpen, setMobileChatOpen] = useState(false);
   const [lightboxImage, setLightboxImage] = useState<string | null>(null);
   const [compactMode, setCompactMode] = useState(false);
   const [contextFromNotes, setContextFromNotes] = useState(false);
   const [autoScrollChat, setAutoScrollChat] = useState(true);
+  const [sidebarOpen, setSidebarOpen] = useState(true);
 
   const chatSidebarRef = useRef<HTMLElement>(null);
 
@@ -95,6 +98,7 @@ export default function AppShell() {
         setShowQuickCaptureSubjectModal(true);
       }
       if (e.key === "Escape") {
+        setShowAuthModal(false);
         setShowProfileModal(false);
         setShowTimetableModal(false);
         setShowSettingsModal(false);
@@ -106,6 +110,7 @@ export default function AppShell() {
         setShowQuickCaptureSubjectModal(false);
         setShowQuickCaptureExamModal(false);
         setShowPreferencesModal(false);
+        setShowAdminModal(false);
         setLightboxImage(null);
         setMobileChatOpen(false);
       }
@@ -117,6 +122,7 @@ export default function AppShell() {
 
   const handleLogout = async () => {
     await logout();
+    setShowAuthModal(false);
   };
 
   const currentUserInitials = user?.display_name ? user.display_name.split(" ").map(n => n[0]).join("").toUpperCase().slice(0, 2) : "?";
