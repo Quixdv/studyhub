@@ -35,6 +35,7 @@ app.use('*', cors({
 // JWT middleware
 const authMiddleware = jwt({
   secret: (c) => c.env.JWT_SECRET,
+  alg: 'HS256',
 });
 
 const optionalAuth = async (c: any, next: any) => {
