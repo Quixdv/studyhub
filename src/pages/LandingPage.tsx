@@ -185,7 +185,7 @@ export default function LandingPage() {
       </section>
 
       <footer className="px-4 py-8 border-t border-white/10 text-center text-sm text-gray-500">
-        <p>StudyHub v2.0 — Vytvořeno pro studenty SPŠ Elit</p>
+        <p>StudyHub v2.0</p>
         <p className="mt-1 text-xs text-gray-600">
           © 2025 gem02581 & quixdv
         </p>
