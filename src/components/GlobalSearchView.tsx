@@ -20,7 +20,7 @@ export default function GlobalSearchView() {
   const [filter, setFilter] = useState<SearchFilter>({ kind: "all", onlyMyClass: true });
   const [ocrStatus, setOcrStatus] = useState("");
   const [searchSummary, setSearchSummary] = useState("");
-  const debounceRef = useRef<NodeJS.Timeout>();
+  const debounceRef = useRef<ReturnType<typeof setTimeout>>();
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
