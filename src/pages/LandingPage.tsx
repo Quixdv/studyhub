@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
@@ -9,6 +10,7 @@ import { BookOpen, MessageSquare, Calendar, Zap } from "lucide-react";
 
 export default function LandingPage() {
   const { login, register } = useAuth();
+  const navigate = useNavigate();
   const [isLogin, setIsLogin] = useState(true);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -33,9 +35,14 @@ export default function LandingPage() {
       return;
     }
 
+    let result;
     if (isLogin) {
-      const result = await login(email, password);
-      if (!result.success) setError(result.error || "Přihlášení selhalo");
+      result = await login(email, password);
+      if (!result.success) {
+        setError(result.error || "Přihlášení selhalo");
+        setLoading(false);
+        return;
+      }
     } else {
       if (password.length < 8) {
         setError("Heslo musí mít alespoň 8 znaků");
@@ -47,10 +54,16 @@ export default function LandingPage() {
         setLoading(false);
         return;
       }
-      const result = await register(email, password, name, classCode);
-      if (!result.success) setError(result.error || "Registrace selhala");
+      result = await register(email, password, name, classCode);
+      if (!result.success) {
+        setError(result.error || "Registrace selhala");
+        setLoading(false);
+        return;
+      }
     }
 
+    // Success - navigate to app (MainApp will detect user and show AppShell)
+    navigate("/");
     setLoading(false);
   };
 

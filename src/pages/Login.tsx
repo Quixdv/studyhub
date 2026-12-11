@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
@@ -9,6 +10,7 @@ import { CLASS_LIST } from "@/lib/utils";
 
 export default function LoginPage({ initialTab = "login" }: { initialTab?: "login" | "register" }) {
   const { login, register } = useAuth();
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState<string>(initialTab);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -31,7 +33,7 @@ export default function LoginPage({ initialTab = "login" }: { initialTab?: "logi
 
     const result = await login(email, password);
     if (result.success) {
-      // Success - auth context will handle redirect
+      navigate("/");
     } else {
       setError(result.error || "Přihlášení selhalo");
     }
@@ -63,7 +65,7 @@ export default function LoginPage({ initialTab = "login" }: { initialTab?: "logi
 
     const result = await register(email, password, name, classCode);
     if (result.success) {
-      // Success - auth context will handle redirect
+      navigate("/");
     } else {
       setError(result.error || "Registrace selhala");
     }
