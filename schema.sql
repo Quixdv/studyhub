@@ -10,6 +10,7 @@ CREATE TABLE IF NOT EXISTS users (
     bio TEXT,
     class_code TEXT NOT NULL,
     role TEXT NOT NULL DEFAULT 'student' CHECK (role IN ('student', 'admin')),
+    password_hash TEXT,
     created_at TEXT NOT NULL DEFAULT (datetime('now')),
     updated_at TEXT NOT NULL DEFAULT (datetime('now')),
     last_login_at TEXT,

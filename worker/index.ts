@@ -86,30 +86,32 @@ app.post('/api/auth/register', async (c) => {
     return c.json({ error: 'Uživatel s tímto emailem už existuje' }, 409);
   }
 
-  // Hash password (using Web Crypto API)
-  const encoder = new TextEncoder();
-  const salt = crypto.getRandomValues(new Uint8Array(16));
-  const key = await crypto.subtle.importKey(
-    'raw',
-    encoder.encode(password),
-    { name: 'PBKDF2' },
-    false,
-    ['deriveBits']
-  );
-  const hashBuffer = await crypto.subtle.deriveBits(
-    { name: 'PBKDF2', salt, iterations: 100000, hash: 'SHA-256' },
-    key,
-    256
-  );
-  const hash = Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
-
-  const id = generateId();
-  const now = new Date().toISOString();
-
-  await c.env.DB.prepare(`
-    INSERT INTO users (id, email, display_name, class_code, role, created_at, updated_at)
-    VALUES (?, ?, ?, ?, 'student', ?, ?)
-  `).bind(id, emailLower, display_name, class_code, now, now).run();
+  // Hash password (using Web Crypto API) - store salt:hash
+    const encoder = new TextEncoder();
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    const key = await crypto.subtle.importKey(
+      'raw',
+      encoder.encode(password),
+      { name: 'PBKDF2' },
+      false,
+      ['deriveBits']
+    );
+    const hashBuffer = await crypto.subtle.deriveBits(
+      { name: 'PBKDF2', salt, iterations: 100000, hash: 'SHA-256' },
+      key,
+      256
+    );
+    const hash = Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+    const saltHex = Array.from(salt).map(b => b.toString(16).padStart(2, '0')).join('');
+    const passwordHash = `${saltHex}:${hash}`;
+  
+    const id = generateId();
+    const now = new Date().toISOString();
+  
+    await c.env.DB.prepare(`
+      INSERT INTO users (id, email, display_name, class_code, role, password_hash, created_at, updated_at)
+      VALUES (?, ?, ?, ?, 'student', ?, ?, ?)
+    `).bind(id, emailLower, display_name, class_code, passwordHash, now, now).run();
 
   // Create session
   const sessionId = generateId();
@@ -142,10 +144,32 @@ app.post('/api/auth/login', async (c) => {
     return c.json({ error: 'Neplatný email nebo heslo' }, 401);
   }
 
-  // Verify password
+  // Verify password using stored salt:hash
+  if (!user.password_hash) {
+    return c.json({ error: 'Neplatný email nebo heslo' }, 401);
+  }
+  const [saltHex, storedHash] = user.password_hash.split(':');
+  if (!saltHex || !storedHash) {
+    return c.json({ error: 'Neplatný email nebo heslo' }, 401);
+  }
   const encoder = new TextEncoder();
-  // In production, store salt with hash. For simplicity, we'll use a simple approach.
-  // Real implementation should use bcrypt or argon2 via a worker-compatible library.
+  const salt = new Uint8Array(saltHex.match(/.{2}/g)!.map(byte => parseInt(byte, 16)));
+  const key = await crypto.subtle.importKey(
+    'raw',
+    encoder.encode(password),
+    { name: 'PBKDF2' },
+    false,
+    ['deriveBits']
+  );
+  const hashBuffer = await crypto.subtle.deriveBits(
+    { name: 'PBKDF2', salt, iterations: 100000, hash: 'SHA-256' },
+    key,
+    256
+  );
+  const computedHash = Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+  if (computedHash !== storedHash) {
+    return c.json({ error: 'Neplatný email nebo heslo' }, 401);
+  }
 
   const sessionId = generateId();
   const expiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
