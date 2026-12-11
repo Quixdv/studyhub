@@ -43,7 +43,7 @@ const optionalAuth = async (c: any, next: any) => {
   if (auth?.startsWith('Bearer ')) {
     try {
       const token = auth.slice(7);
-      const payload = await verify(token, c.env.JWT_SECRET);
+      const payload = await verify(token, c.env.JWT_SECRET, 'HS256');
       c.set('user', payload);
     } catch {}
   }
@@ -121,7 +121,7 @@ app.post('/api/auth/register', async (c) => {
     VALUES (?, ?, ?, ?, ?)
   `).bind(sessionId, emailLower, expiresAt, c.req.header('User-Agent') || '', '').run();
 
-  const token = await sign({ id, email: emailLower, display_name, class_code, role: 'student' }, c.env.JWT_SECRET, { expiresIn: '30d' });
+  const token = await sign({ id, email: emailLower, display_name, class_code, role: 'student' }, c.env.JWT_SECRET, 'HS256', { expiresIn: '30d' });
 
   return c.json({
     user: { id, email: emailLower, display_name, class_code, role: 'student', created_at: now },
@@ -184,6 +184,7 @@ app.post('/api/auth/login', async (c) => {
   const token = await sign(
     { id: user.id, email: user.email, display_name: user.display_name, class_code: user.class_code, role: user.role },
     c.env.JWT_SECRET,
+    'HS256',
     { expiresIn: '30d' }
   );
 
@@ -207,7 +208,7 @@ app.post('/api/auth/logout', async (c) => {
   if (auth?.startsWith('Bearer ')) {
     const token = auth.slice(7);
     try {
-      const payload = await verify(token, c.env.JWT_SECRET);
+      const payload = await verify(token, c.env.JWT_SECRET, 'HS256');
       await c.env.DB.prepare('DELETE FROM sessions WHERE id = ?').bind(payload.id).run();
     } catch {}
   }

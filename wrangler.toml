@@ -13,6 +13,9 @@ binding = "DB"
 database_name = "studyhub"
 database_id = "df51adb9-4f55-4bea-976e-7897b7c8bd92"
 
+[vars]
+JWT_SECRET = "your-super-secret-jwt-key-change-in-production-min-32-chars"
+
 # Secrets should be set via wrangler secret put or Dyad Dashboard
 # JWT_SECRET, GEMINI_API_KEY, OPENAI_API_KEY
 
